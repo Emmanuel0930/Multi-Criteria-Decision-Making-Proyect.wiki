@@ -7,9 +7,9 @@ The MVP will include the following functionalities:
 - Creation and management of wind energy evaluation projects.
 - Definition of a geographic study area.
 - Selection of a limited set of predefined technical, environmental, and territorial criteria.
-- Assignment of weights to criteria using a basic multicriteria analysis method.
+- Assignment of criteria importance using the **Analytic Hierarchy Process (AHP)** through pairwise comparisons.
 - Execution of the suitability analysis over a territory discretized into hexagonal cells using the H3 index.
-- Visualization of results through interactive maps and classification of areas into suitability levels (optimal, moderate, and not suitable).
+- Visualization of results through spatial representations and classification of areas into suitability levels (optimal, moderate, and not suitable).
 - Access to results and basic explanations regarding the contribution of criteria to the final score.
 
 The MVP **does not include** in this phase:
@@ -19,7 +19,9 @@ The MVP **does not include** in this phase:
 - Integration with external governmental or energy systems.
 - Economic or financial analysis of wind energy projects.
 
-This scope allows validation of the system’s value as a decision support to
+This scope allows validation of the system’s value as a decision support tool for preliminary wind farm site selection.
+
+---
 
 # System Dimensions and Non-Functional Requirements
 
@@ -31,19 +33,19 @@ This section defines the operational boundaries and quality attributes of the **
 
 The following metrics define the expected scale and capacity of the prototype during its evaluation phase:
 
-- **User Concurrency:**  
-  The prototype is designed to support **1 to 5  concurrent analysis sessions**. It is intended for individual research workflows and small-group academic evaluation scenarios.
+- **User Concurrency**  
+  The prototype is designed to support **1 to 5 concurrent analysis sessions**, intended for individual research workflows and small-group academic evaluation scenarios.
 
-- **Processing Response Time:**  
-  The execution of the Multi-Criteria Decision Analysis (MCDA) should provide results in **less than 5 seconds** for a standard regional study, ensuring a smooth exploratory experience during demonstrations.
+- **Processing Response Time**  
+  The execution of the **Analytic Hierarchy Process (AHP)** should provide results in **less than 5 seconds** for a standard regional study, ensuring a smooth exploratory experience during demonstrations.
 
-- **Geospatial Data Volume:**  
+- **Geospatial Data Volume**  
   The system is optimized to process datasets discretized into **thousands of H3 hexagonal cells** at a medium spatial resolution suitable for regional analysis. For the prototype phase, the geographic scope is limited to selected pilot regions.
 
-- **Request Frequency:**  
+- **Request Frequency**  
   The system operates on an **on-demand execution model**. Analyses are triggered explicitly by the user and are not part of continuous or real-time processing.
 
-- **Operational Scope:**  
+- **Operational Scope**  
   The system is a **Decision Support System (DSS)** intended for academic research, methodological validation, and preliminary site suitability exploration. It functions as a proof-of-concept for wind energy location analysis.
 
 ---
@@ -53,58 +55,68 @@ The following metrics define the expected scale and capacity of the prototype du
 The quality attributes of the system are defined independently of any specific implementation technology:
 
 | ID | Attribute | Description |
-|:--- |:--- |:--- |
-| **NFR-01** | **Usability** | The prototype shall provide a clear and understandable interaction flow, allowing users to configure criteria and interpret results without requiring specialized GIS expertise. |
-| **NFR-02** | **Performance** | The system should execute geospatial processing and multicriteria evaluation efficiently enough to support interactive academic exploration. |
-| **NFR-03** | **Traceability (XAI)** | The system must record all criteria, weights, and parameters used in each analysis, providing explanations that justify the final suitability scores. |
-| **NFR-04** | **Extensibility** | The design should allow the conceptual integration of additional criteria, datasets, or evaluation methods in future academic iterations. |
-| **NFR-05** | **Maintainability** | The prototype should follow a modular and well-documented structure to facilitate updates or modifications by future development teams. |
-| **NFR-06** | **Security** | The system shall include basic access control mechanisms to prevent unauthorized modification of analysis configurations and results. |
-| **NFR-07** | **Portability** | The prototype should be deployable or executable across common academic computing environments without strict platform dependencies. |
-| **NFR-08** | **Reproducibility** | The system must generate consistent results when executed multiple times with identical input parameters and datasets. |
-| **NFR-09** | **Scalability** | The system architecture shall conceptually support an increased number of criteria or spatial units without altering the core analysis workflow. |
-| **NFR-10** | **Availability** | The prototype shall be available during scheduled evaluation and demonstration periods within the academic context. |
+|----|-----------|-------------|
+| NFR-01 | Usability | The prototype shall provide a clear and understandable interaction flow, allowing users to configure criteria and interpret results without requiring specialized GIS expertise. |
+| NFR-02 | Performance | The system should execute geospatial processing and multicriteria evaluation efficiently enough to support interactive academic exploration. |
+| NFR-03 | Traceability (XAI) | The system must record all criteria, weights, and parameters used in each analysis, providing explanations that justify the final suitability scores. |
+| NFR-04 | Extensibility | The design should allow the conceptual integration of additional criteria, datasets, or evaluation methods in future academic iterations. |
+| NFR-05 | Maintainability | The prototype should follow a modular and well-documented structure to facilitate updates or modifications by future development teams. |
+| NFR-06 | Security | The system shall include basic access control mechanisms to prevent unauthorized modification of analysis configurations and results. |
+| NFR-07 | Portability | The prototype should be deployable or executable across common academic computing environments without strict platform dependencies. |
+| NFR-08 | Reproducibility | The system must generate consistent results when executed multiple times with identical input parameters and datasets. |
+| NFR-09 | Scalability | The system architecture shall conceptually support an increased number of criteria or spatial units without altering the core analysis workflow. |
+| NFR-10 | Availability | The prototype shall be available during scheduled evaluation and demonstration periods within the academic context. |
+
+---
 
 ## Functional Requirements (FR)
 
-This section describes the core functionalities that the **DSS Prototype** must provide in order to support the identification of suitable areas for wind farm installation within an academic and research-oriented context.
+This section describes the core functionalities that the **DSS Prototype** must provide in order to support the identification of suitable areas for wind farm installation using the **Analytic Hierarchy Process (AHP)**.
 
 | ID | Functional Requirement | Description |
-|:--- |:--- |:--- |
-| **FR-01** | Project Creation | The system shall allow users to create and manage analysis projects that define a specific study area and evaluation context. |
-| **FR-02** | Criteria Definition | The system shall allow users to define evaluation criteria (e.g., wind potential, environmental constraints, infrastructure proximity) to be used in suitability analysis. |
-| **FR-03** | Criteria Weight Assignment | The system shall allow users to assign relative weights to each criterion to reflect their importance in the multicriteria evaluation. |
-| **FR-04** | Geospatial Area Selection | The system shall allow users to define or select a geographic area of interest for analysis at a regional scale. |
-| **FR-05** | H3 Spatial Discretization | The system shall discretize the selected geographic area into H3 hexagonal spatial units for consistent spatial analysis. |
-| **FR-06** | MCDA Execution | The system shall execute a Multi-Criteria Decision Analysis (MCDA) method using the configured criteria and weights. |
-| **FR-07** | Suitability Scoring | The system shall compute a suitability score for each H3 spatial unit based on the MCDA results. |
-| **FR-08** | Suitability Classification | The system shall classify spatial units into qualitative suitability levels (e.g., suitable, moderately suitable, not suitable). |
-| **FR-09** | Result Visualization | The system shall present the analysis results in a structured and interpretable format, suitable for academic evaluation and discussion. |
-| **FR-10** | Analysis Traceability | The system shall store the configuration and parameters used in each analysis to support result interpretation and reproducibility. |
+|----|------------------------|-------------|
+| FR-01 | Project Creation | The system shall allow users to create and manage analysis projects that define a specific study area and evaluation context. |
+| FR-02 | Criteria Definition | The system shall allow users to define evaluation criteria (e.g., wind potential, environmental constraints, infrastructure proximity). |
+| FR-03 | Pairwise Criteria Comparison | The system shall allow users to define pairwise comparisons between criteria according to the AHP methodology. |
+| FR-04 | Geospatial Area Selection | The system shall allow users to define or select a geographic area of interest for regional analysis. |
+| FR-05 | H3 Spatial Discretization | The system shall discretize the selected geographic area into H3 hexagonal spatial units for spatial consistency. |
+| FR-06 | AHP Execution | The system shall execute the Analytic Hierarchy Process (AHP) to derive normalized criteria weights and evaluate suitability. |
+| FR-07 | Suitability Scoring | The system shall compute a suitability score for each H3 spatial unit based on AHP-derived weights. |
+| FR-08 | Suitability Classification | The system shall classify spatial units into qualitative suitability levels (e.g., suitable, moderately suitable, not suitable). |
+| FR-09 | Result Presentation | The system shall present analysis results in a clear and interpretable format suitable for academic evaluation. |
+| FR-10 | AHP Traceability | The system shall store pairwise comparison matrices, derived weights, and consistency ratios to support result transparency and reproducibility. |
 
-
+---
 
 ## Domain Modeling
 
-Domain modeling describes the main entities that compose the decision support system for identifying optimal areas for the installation of wind farms, as well as the relationships between them. The model aims to represent in a structured manner the complete analysis workflow, from project management to the generation and explanation of results.
+Domain modeling describes the main entities that compose the decision support system for identifying optimal areas for the installation of wind farms, as well as the relationships between them. The model represents the complete analysis workflow, from project management to the generation and explanation of results.
 
 ### Main Entities
 
-- **User**: Represents the system users. A user can create and manage multiple wind energy analysis projects and holds a specific role within the platform.
+- **User**  
+  Represents the system users. A user can create and manage multiple wind energy analysis projects and holds a specific role within the platform.
 
-- **Project**: Corresponds to a specific wind farm suitability assessment. A project groups the general information of the analysis, the study area, and the criterion configurations required for its execution.
+- **Project**  
+  Corresponds to a specific wind farm suitability assessment. A project groups the general information of the analysis, the study area, and the criterion configurations required for its execution.
 
-- **Criterion**: Defines the factors used to evaluate the suitability of an area, such as wind speed, environmental restrictions, or proximity to electrical infrastructure. Criteria are reusable across different projects.
+- **Criterion**  
+  Defines the factors used to evaluate the suitability of an area, such as wind speed, environmental restrictions, or proximity to electrical infrastructure. Criteria are reusable across different projects.
 
-- **Model_Configuration**: An intermediate entity that relates a project to its associated criteria, allowing a specific weight to be assigned to each criterion according to its importance in the multicriteria analysis.
+- **Model_Configuration**  
+  An intermediate entity that relates a project to its associated criteria, storing the **pairwise comparison values** required by the Analytic Hierarchy Process (AHP) to derive criteria weights.
 
-- **Analysis_Execution**: Represents the execution of a multicriteria analysis for a given project. It stores information such as execution date, weighting method, and algorithm version used.
+- **Analysis_Execution**  
+  Represents the execution of an AHP-based multicriteria analysis for a given project. It stores information such as execution date, method used, and algorithm version.
 
-- **H3_Cell**: Represents the spatial discretization of the territory using hexagonal cells based on the H3 index. Each cell corresponds to the minimum geographic unit of analysis.
+- **H3_Cell**  
+  Represents the spatial discretization of the territory using hexagonal cells based on the H3 index. Each cell corresponds to the minimum geographic unit of analysis.
 
-- **Suitability_Result**: Stores the analysis results for each H3 cell, including the overall score obtained and the final suitability classification (optimal, moderate, or not suitable).
+- **Suitability_Result**  
+  Stores the analysis results for each H3 cell, including the overall score obtained and the final suitability classification (optimal, moderate, or not suitable).
 
-- **XAI_Explainability**: Allows recording the contribution of each criterion to the final suitability result, providing a technical justification that facilitates traceability and understanding of the decision-making process.
+- **XAI_Explainability**  
+  Records the contribution of each criterion to the final suitability result, providing a technical justification that facilitates traceability and understanding of the decision-making process.
 
 ### Domain Relationships
 
@@ -114,8 +126,7 @@ Domain modeling describes the main entities that compose the decision support sy
 - Each **Analysis_Execution** generates multiple **Suitability_Results**, one for each evaluated **H3_Cell**.
 - Each **Suitability_Result** can be associated with multiple **XAI_Explainability** records detailing the individual contribution of the criteria.
 
-
-<img width="937" height="600" alt="image" src="https://github.com/user-attachments/assets/0d40a3c5-e101-4cee-b18f-3a815518679b" />
+<img width="884" height="943" alt="Prototipoeolico-2026-02-09_18-49" src="https://github.com/user-attachments/assets/2e60a5aa-eaf4-4a7e-a130-00786ede66d1" />
 
 
 
