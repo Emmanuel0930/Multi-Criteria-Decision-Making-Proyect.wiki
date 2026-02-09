@@ -1,33 +1,32 @@
-## Modelado del Dominio
+## Domain Modeling
 
-El modelado del dominio describe las principales entidades que componen el sistema de apoyo a la toma de decisiones para la identificación de zonas óptimas para la instalación de granjas eólicas, así como las relaciones entre ellas. El modelo busca representar de forma estructurada el flujo completo del análisis, desde la gestión de proyectos hasta la generación y explicación de los resultados.
+Domain modeling describes the main entities that compose the decision support system for identifying optimal areas for the installation of wind farms, as well as the relationships between them. The model aims to represent in a structured manner the complete analysis workflow, from project management to the generation and explanation of results.
 
-### Entidades Principales
+### Main Entities
 
-- **Usuario**: Representa a los usuarios del sistema. Un usuario puede crear y gestionar múltiples proyectos de análisis eólico, y cumple un rol específico dentro de la plataforma.
+- **User**: Represents the system users. A user can create and manage multiple wind energy analysis projects and holds a specific role within the platform.
 
-- **Proyecto**: Corresponde a una evaluación específica de idoneidad para granjas eólicas. Un proyecto agrupa la información general del análisis, el área de estudio y las configuraciones de criterios necesarias para su ejecución.
+- **Project**: Corresponds to a specific wind farm suitability assessment. A project groups the general information of the analysis, the study area, and the criterion configurations required for its execution.
 
-- **Criterio**: Define los factores utilizados para evaluar la idoneidad de un área, tales como velocidad del viento, restricciones ambientales o cercanía a infraestructuras eléctricas. Los criterios son reutilizables entre distintos proyectos.
+- **Criterion**: Defines the factors used to evaluate the suitability of an area, such as wind speed, environmental restrictions, or proximity to electrical infrastructure. Criteria are reusable across different projects.
 
-- **Configuración_Modelo**: Entidad intermedia que relaciona un proyecto con sus criterios asociados, permitiendo asignar un peso específico a cada criterio según su importancia en el análisis multicriterio.
+- **Model_Configuration**: An intermediate entity that relates a project to its associated criteria, allowing a specific weight to be assigned to each criterion according to its importance in the multicriteria analysis.
 
-- **Análisis_Ejecución**: Representa la ejecución de un análisis multicriterio para un proyecto determinado. Registra información como la fecha de ejecución, el método de ponderación utilizado y la versión del algoritmo aplicado.
+- **Analysis_Execution**: Represents the execution of a multicriteria analysis for a given project. It stores information such as execution date, weighting method, and algorithm version used.
 
-- **Celda_H3**: Representa la discretización espacial del territorio mediante celdas hexagonales basadas en el índice H3. Cada celda corresponde a una unidad mínima de análisis geográfico.
+- **H3_Cell**: Represents the spatial discretization of the territory using hexagonal cells based on the H3 index. Each cell corresponds to the minimum geographic unit of analysis.
 
-- **Resultado_Idoneidad**: Almacena los resultados del análisis para cada celda H3, incluyendo el puntaje global obtenido y la clasificación final de la idoneidad (óptima, moderada o no apta).
+- **Suitability_Result**: Stores the analysis results for each H3 cell, including the overall score obtained and the final suitability classification (optimal, moderate, or not suitable).
 
-- **Explicabilidad_XAI**: Permite registrar la contribución de cada criterio al resultado final de idoneidad, proporcionando una justificación técnica que facilita la trazabilidad y la comprensión del proceso de decisión.
+- **XAI_Explainability**: Allows recording the contribution of each criterion to the final suitability result, providing a technical justification that facilitates traceability and understanding of the decision-making process.
 
-### Relaciones del Dominio
+### Domain Relationships
 
-- Un **Usuario** puede gestionar uno o varios **Proyectos**.
-- Un **Proyecto** puede tener múltiples configuraciones de criterios a través de **Configuración_Modelo**.
-- Un **Proyecto** puede ser ejecutado múltiples veces mediante diferentes instancias de **Análisis_Ejecución**.
-- Cada **Análisis_Ejecución** genera múltiples **Resultados_Idoneidad**, uno por cada **Celda_H3** evaluada.
-- Cada **Resultado_Idoneidad** puede estar asociado a múltiples registros de **Explicabilidad_XAI**, que detallan la contribución individual de los criterios.
+- A **User** can manage one or more **Projects**.
+- A **Project** can have multiple criterion configurations through **Model_Configuration**.
+- A **Project** can be executed multiple times through different **Analysis_Execution** instances.
+- Each **Analysis_Execution** generates multiple **Suitability_Results**, one for each evaluated **H3_Cell**.
+- Each **Suitability_Result** can be associated with multiple **XAI_Explainability** records detailing the individual contribution of the criteria.
 
-Este modelo de dominio permite una clara separación de responsabilidades, facilita la trazabilidad de los análisis realizados y soporta la extensibilidad del sistema para incorporar nuevos criterios, métodos de análisis y mecanismos de explicación de resultados.
 
 <img width="937" height="600" alt="image" src="https://github.com/user-attachments/assets/0d40a3c5-e101-4cee-b18f-3a815518679b" />
