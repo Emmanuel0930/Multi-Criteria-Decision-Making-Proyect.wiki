@@ -191,7 +191,7 @@ Domain modeling describes the main entities that compose the decision support sy
 
 
 
-Mockup
+Mockup: Las variables son de muestra, al igual que los hexágonos son una simulación del sistema de indexación h3
 
 <img width="1916" height="839" alt="image" src="https://github.com/user-attachments/assets/789f4b3b-b836-4072-88e6-f3a3a9f65aa9" />
 
