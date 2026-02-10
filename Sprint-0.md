@@ -28,7 +28,6 @@ El sistema será utilizado en un entorno académico e investigativo, como herram
 * Plataforma de visualización cartográfica
 * Modelo multicriterio implementado en software
 
-<img width="1196" height="526" alt="Captura de pantalla 2026-02-10 001838" src="https://github.com/user-attachments/assets/08f36e80-3b66-40e0-874f-6e4762d4b2be" />
 
 ## Descripción del proceso de interacción
 
