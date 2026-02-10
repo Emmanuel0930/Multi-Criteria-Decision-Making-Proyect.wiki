@@ -193,7 +193,6 @@ Domain modeling describes the main entities that compose the decision support sy
 
 Mockup
 
-<img width="1200" height="600" alt="image" src="https://github.com/user-attachments/assets/16a93630-c5fc-40d7-85df-7784b30c7550" />
+<img width="1916" height="839" alt="image" src="https://github.com/user-attachments/assets/789f4b3b-b836-4072-88e6-f3a3a9f65aa9" />
 
-
-[Mockup Prototipo.html](https://github.com/user-attachments/files/25194605/Mockup.Prototipo.html)
+[Mockup.Prototipo.html](https://github.com/user-attachments/files/25216278/Mockup.Prototipo.html)
