@@ -11,17 +11,17 @@ Por ello, el cliente necesita un sistema que integre información relevante como
 
 ## Público objetivo y contexto
 
-### Público objetivo
+**Público objetivo**
 
 * Investigadores de la Universidad EAFIT
 * Equipos académicos y técnicos que analizan proyectos de energía renovable
 * Estudiantes e investigadores interesados en sistemas de información geográfica y toma de decisiones multicriterio
 
-### Contexto de uso
+**Contexto de uso**
 
 El sistema será utilizado en un entorno académico e investigativo, como herramienta de apoyo para estudios preliminares de ubicación de granjas eólicas. 
 
-### Sistemas que interactúan
+**Sistemas que interactúan**
 
 * Sistemas de Información Geográfica (SIG)
 * Fuentes de datos geográficos y meteorológicos
@@ -57,7 +57,7 @@ El sistema será utilizado en un entorno académico e investigativo, como herram
 * **Granja eólica:** Infraestructura destinada a la generación de energía eléctrica a partir del aprovechamiento del viento.
 
 
-## MVP Scope
+# MVP Scope
 
 The Minimum Viable Product (MVP) of the system will focus on **supporting preliminary territorial suitability analysis for the installation of wind farms**, enabling users to identify potential zones in a fast and well-supported manner.
 
