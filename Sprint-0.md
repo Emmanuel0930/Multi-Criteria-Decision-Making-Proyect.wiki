@@ -107,7 +107,7 @@ El sistema será utilizado en un entorno académico e investigativo, como herram
 - Empresa: Esri
 - Costo: 700 USD/Año
 
-- Qué ofrece:
+**Qué ofrece:**
 
 * Análisis geográfico.
 
@@ -115,7 +115,7 @@ El sistema será utilizado en un entorno académico e investigativo, como herram
 
 * Plugins para evaluación multicriterio.
 
-- Diferencia con nuestro proyecto:
+**Diferencia con nuestro proyecto:**
 
 * QGIS es una herramienta general de SIG que requiere conocimientos técnicos. Nuestro sistema propone un flujo más guiado y enfocado específicamente en la evaluación de granjas eólicas dentro de un contexto académico.
 
