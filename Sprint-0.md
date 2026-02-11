@@ -57,6 +57,26 @@ El sistema será utilizado en un entorno académico e investigativo, como herram
 
 # Sección 2. Determinación de necesidades
 
+## Requisitos Funcionales
+
+1. Definir los criterios que se van a evaluar (ej. viento, restricciones ambientales).
+
+2. Asignar importancia a los criterios mediante comparaciones por pares (AHP).
+
+3. Ejecutar el análisis para calcular los pesos de cada criterio.
+
+4. Dividir el área de estudio en celdas hexagonales (H3).
+
+5. Calcular un puntaje de idoneidad para cada celda.
+
+6. Clasificar las zonas como: adecuada, moderada o no adecuada.
+
+7. Mostrar los resultados en un mapa.
+
+8. Guardar los resultados del análisis.
+
+9. Mostrar una explicación básica de cómo cada criterio influyó en el resultado.
+
 ## Non-Functional Requirements (NFR)
 
 The quality attributes of the system are defined independently of any specific implementation technology:
