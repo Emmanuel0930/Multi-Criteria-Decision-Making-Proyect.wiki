@@ -6,7 +6,7 @@
 
 - Erick Eduardo Guerrero Roca
 - Mateo Sepúlveda Escobar
-- Fabián Andrés buritica Cardozo
-- Andrés Felipe toro Orrego
-- Emmanuel Alvarez Castrillon
+- Fabián Andrés Buriticá Cardozo
+- Andrés Felipe Toro Orrego
+- Emmanuel Alvarez Castrillón
 
