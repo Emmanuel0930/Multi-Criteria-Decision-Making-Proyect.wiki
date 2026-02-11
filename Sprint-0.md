@@ -856,6 +856,8 @@ Registra la contribución de cada criterio al resultado final de idoneidad, prop
 
 ---
 
+## Diagrama de componentes del sistema:
+
 <img width="2319" height="1114" alt="diagrama_componentes" src="https://github.com/user-attachments/assets/ffa50719-f05d-4f4a-849c-9261478c51bf" />
 
 
