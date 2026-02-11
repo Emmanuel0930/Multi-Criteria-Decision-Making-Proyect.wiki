@@ -64,25 +64,23 @@ El sistema será utilizado en un entorno académico e investigativo, como herram
 
 # Sección 2. Determinación de necesidades
 
-## Requisitos Funcionales
+## Requisitos Funcionales (RF)
 
-1. Definir los criterios que se van a evaluar (ej. viento, restricciones ambientales).
+Esta sección describe las funcionalidades principales que el **Prototipo DSS** debe proporcionar para apoyar la identificación de áreas adecuadas para la instalación de parques eólicos utilizando el **Proceso Analítico Jerárquico (AHP)**.
 
-2. Asignar importancia a los criterios mediante comparaciones por pares (AHP).
-
-3. Ejecutar el análisis para calcular los pesos de cada criterio.
-
-4. Dividir el área de estudio en celdas hexagonales (H3).
-
-5. Calcular un puntaje de idoneidad para cada celda.
-
-6. Clasificar las zonas como: adecuada, moderada o no adecuada.
-
-7. Mostrar los resultados en un mapa.
-
-8. Guardar los resultados del análisis.
-
-9. Mostrar una explicación básica de cómo cada criterio influyó en el resultado.
+| ID | Requisito Funcional | Descripción |
+|----|---------------------|-------------|
+| RF-01 | Creación de Proyecto | El sistema deberá permitir a los usuarios crear y gestionar proyectos de análisis que definan un área de estudio específica y un contexto de evaluación. |
+| RF-02 | Definición de Criterios | El sistema deberá permitir a los usuarios definir criterios de evaluación (por ejemplo, potencial eólico, restricciones ambientales, proximidad a infraestructura). |
+| RF-03 | Comparación por Pares de Criterios | El sistema deberá permitir a los usuarios definir comparaciones por pares entre criterios de acuerdo con la metodología AHP. |
+| RF-04 | Selección de Área Geoespacial | El sistema deberá permitir a los usuarios definir o seleccionar un área geográfica de interés para el análisis regional. |
+| RF-05 | Discretización Espacial H3 | El sistema deberá discretizar el área geográfica seleccionada en unidades espaciales hexagonales H3 para mantener la consistencia espacial. |
+| RF-06 | Ejecución del AHP | El sistema deberá ejecutar el Proceso Analítico Jerárquico (AHP) para derivar los pesos normalizados de los criterios y evaluar la idoneidad. |
+| RF-07 | Cálculo de Puntaje de Idoneidad | El sistema deberá calcular un puntaje de idoneidad para cada unidad espacial H3 basado en los pesos derivados del AHP. |
+| RF-08 | Clasificación de Idoneidad | El sistema deberá clasificar las unidades espaciales en niveles cualitativos de idoneidad (por ejemplo, adecuada, moderadamente adecuada, no adecuada). |
+| RF-09 | Presentación de Resultados | El sistema deberá presentar los resultados del análisis en un formato claro e interpretable, adecuado para evaluación académica. |
+| RF-10 | Trazabilidad del AHP | El sistema deberá almacenar las matrices de comparación por pares, los pesos derivados y los índices de consistencia para garantizar la transparencia y reproducibilidad de los resultados. |
+---
 
 **Tecnicas Utilizadas**
 
@@ -149,26 +147,6 @@ El sistema será utilizado en un entorno académico e investigativo, como herram
 **Diferencia con nuestro proyecto:**
 
 WindPRO está diseñado para empresas del sector energético, pero sus licencias son muy caras, por lo que nuestro proyecto es mas atractivo al ser gratis.
-
----
-
-## Requisitos Funcionales (RF)
-
-Esta sección describe las funcionalidades principales que el **Prototipo DSS** debe proporcionar para apoyar la identificación de áreas adecuadas para la instalación de parques eólicos utilizando el **Proceso Analítico Jerárquico (AHP)**.
-
-| ID | Requisito Funcional | Descripción |
-|----|---------------------|-------------|
-| RF-01 | Creación de Proyecto | El sistema deberá permitir a los usuarios crear y gestionar proyectos de análisis que definan un área de estudio específica y un contexto de evaluación. |
-| RF-02 | Definición de Criterios | El sistema deberá permitir a los usuarios definir criterios de evaluación (por ejemplo, potencial eólico, restricciones ambientales, proximidad a infraestructura). |
-| RF-03 | Comparación por Pares de Criterios | El sistema deberá permitir a los usuarios definir comparaciones por pares entre criterios de acuerdo con la metodología AHP. |
-| RF-04 | Selección de Área Geoespacial | El sistema deberá permitir a los usuarios definir o seleccionar un área geográfica de interés para el análisis regional. |
-| RF-05 | Discretización Espacial H3 | El sistema deberá discretizar el área geográfica seleccionada en unidades espaciales hexagonales H3 para mantener la consistencia espacial. |
-| RF-06 | Ejecución del AHP | El sistema deberá ejecutar el Proceso Analítico Jerárquico (AHP) para derivar los pesos normalizados de los criterios y evaluar la idoneidad. |
-| RF-07 | Cálculo de Puntaje de Idoneidad | El sistema deberá calcular un puntaje de idoneidad para cada unidad espacial H3 basado en los pesos derivados del AHP. |
-| RF-08 | Clasificación de Idoneidad | El sistema deberá clasificar las unidades espaciales en niveles cualitativos de idoneidad (por ejemplo, adecuada, moderadamente adecuada, no adecuada). |
-| RF-09 | Presentación de Resultados | El sistema deberá presentar los resultados del análisis en un formato claro e interpretable, adecuado para evaluación académica. |
-| RF-10 | Trazabilidad del AHP | El sistema deberá almacenar las matrices de comparación por pares, los pesos derivados y los índices de consistencia para garantizar la transparencia y reproducibilidad de los resultados. |
----
 
 # Sección 3. User Storing Mapping
 
