@@ -159,6 +159,8 @@ Como sabíamos que el mapa nos iba a quedar demasiado grande, hicimos las user s
 ### Html donde se pueden ver mejor el user story map:
 [user-story-mapping.html](https://github.com/user-attachments/files/25239261/user-story-mapping.html)
 
+### Link del Backlog: https://github.com/users/Emmanuel0930/projects/3/views/1
+
 
 ---
 
