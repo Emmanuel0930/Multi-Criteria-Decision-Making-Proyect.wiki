@@ -11,8 +11,9 @@ Por ello, el cliente necesita un sistema que integre información relevante como
 | Foto | Nombre | Correo | Rol |
 |------|--------|------|------|
 | <img src="https://github.com/user-attachments/assets/6b239fa6-cf9f-4e26-8464-51687debf205" width="100">| Emmanuel Alvarez | ealvarezc1@eafit.edu.co | Scrum Master |
-|  | Mateo Sepúlveda | msepulvede@eafit.edu.co | Backend |
-|<img src="https://github.com/user-attachments/assets/6facc6b8-405b-4367-8963-171f6f1bb479" width="100"> | Erick Guerrero | eeguerrerr@eafit.edu.co | Backend |
+| <img src="
+<img width="100" height="150" alt="image" src="https://github.com/user-attachments/assets/79cfe15d-4ce6-4a49-9b8a-830a9528ef6b" width="100"> | Mateo Sepúlveda | msepulvede@eafit.edu.co | Backend |
+|  | Erick Guerrero | eeguerrerr@eafit.edu.co | Backend |
 | <img src="https://github.com/user-attachments/assets/8a7b59c8-9765-4bf2-9a58-aa572ffff400" width="100"> | Fabian Buritica | faburiticc@eafit.edu.co | Frontend |
 | <img src="https://github.com/user-attachments/assets/36591e7f-d225-42b8-b5a0-4b6cb96c3202" width="100">| Andres Toro | aftoroo@eafit.edu.co | Frontend|
 
