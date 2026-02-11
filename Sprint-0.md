@@ -151,23 +151,6 @@ El sistema será utilizado en un entorno académico e investigativo, como herram
 
 WindPRO está diseñado para empresas del sector energético, pero sus licencias son muy caras, por lo que nuestro proyecto es mas atractivo al ser gratis.
 
-## Non-Functional Requirements (NFR)
-
-The quality attributes of the system are defined independently of any specific implementation technology:
-
-| ID | Attribute | Description |
-|----|-----------|-------------|
-| NFR-01 | Usability | The prototype shall provide a clear and understandable interaction flow, allowing users to configure criteria and interpret results without requiring specialized GIS expertise. |
-| NFR-02 | Performance | The system should execute geospatial processing and multicriteria evaluation efficiently enough to support interactive academic exploration. |
-| NFR-03 | Traceability (XAI) | The system must record all criteria, weights, and parameters used in each analysis, providing explanations that justify the final suitability scores. |
-| NFR-04 | Extensibility | The design should allow the conceptual integration of additional criteria, datasets, or evaluation methods in future academic iterations. |
-| NFR-05 | Maintainability | The prototype should follow a modular and well-documented structure to facilitate updates or modifications by future development teams. |
-| NFR-06 | Security | The system shall include basic access control mechanisms to prevent unauthorized modification of analysis configurations and results. |
-| NFR-07 | Portability | The prototype should be deployable or executable across common academic computing environments without strict platform dependencies. |
-| NFR-08 | Reproducibility | The system must generate consistent results when executed multiple times with identical input parameters and datasets. |
-| NFR-09 | Scalability | The system architecture shall conceptually support an increased number of criteria or spatial units without altering the core analysis workflow. |
-| NFR-10 | Availability | The prototype shall be available during scheduled evaluation and demonstration periods within the academic context. |
-
 ---
 
 ## Functional Requirements (FR)
@@ -216,7 +199,7 @@ Este alcance permite validar el valor del sistema como herramienta de apoyo a la
 
 ---
 
-## Dimensiones del sistema
+## Dimensiones del sistema 
 
 Las siguientes métricas definen la escala y la capacidad previstas del prototipo durante su fase de evaluación:
 
@@ -236,6 +219,26 @@ El sistema opera con un **modelo de ejecución bajo demanda**. Los análisis son
 
 - **Alcance Operacional**
 El sistema es un **Sistema de Soporte de Decisiones (DSS)** diseñado para la investigación académica, la validación metodológica y la exploración preliminar de la idoneidad del emplazamiento. Funciona como una prueba de concepto para el análisis de la ubicación de la energía eólica.
+
+---
+
+## Requisitos No Funcionales (NFR)
+
+Los atributos de calidad del sistema se definen independientemente de cualquier tecnología de implementación específica:
+
+
+| ID | Atributo | Descripción |
+| -- | -- | -- |
+| NFR-01 | Usabilidad | El prototipo deberá proporcionar un flujo de interacción claro y comprensible, permitiendo a los usuarios configurar criterios e interpretar resultados sin requerir experiencia especializada en SIG. |
+| NFR-02 | Rendimiento | El sistema debe ejecutar el procesamiento geoespacial y la evaluación multicriterio con suficiente eficiencia para apoyar la exploración académica interactiva. |
+| NFR-03 | Trazabilidad (XAI) | El sistema debe registrar todos los criterios, pesos y parámetros utilizados en cada análisis, proporcionando explicaciones que justifiquen las puntuaciones finales de idoneidad. |
+| NFR-04 | Extensibilidad | El diseño debe permitir la integración conceptual de criterios, conjuntos de datos o métodos de evaluación adicionales en futuras iteraciones académicas. |
+| NFR-05 | Mantenibilidad | El prototipo debe seguir una estructura modular y bien documentada para facilitar actualizaciones o modificaciones por parte de futuros equipos de desarrollo. |
+| NFR-06 | Seguridad | El sistema deberá incluir mecanismos básicos de control de acceso para prevenir modificaciones no autorizadas de las configuraciones y resultados del análisis. |
+| NFR-07 | Portabilidad | El prototipo debe poder desplegarse o ejecutarse en entornos informáticos académicos comunes sin dependencias estrictas de plataforma. |
+| NFR-08 | Reproducibilidad | El sistema debe generar resultados consistentes cuando se ejecute múltiples veces con parámetros de entrada y conjuntos de datos idénticos. |
+| NFR-09 | Escalabilidad | La arquitectura del sistema deberá soportar conceptualmente un mayor número de criterios o unidades espaciales sin alterar el flujo de trabajo principal del análisis. |
+| NFR-10 | Disponibilidad | El prototipo deberá estar disponible durante los períodos programados de evaluación y demostración dentro del contexto académico. |
 
 ---
 
