@@ -172,6 +172,19 @@ This section describes the core functionalities that the **DSS Prototype** must 
 
 ---
 
+# Sección 3. User Storing Mapping
+
+Como sabíamos que el mapa nos iba a quedar demasiado grande, hicimos las user stories presencialmente y ya después con ayuda de un html hicimos el mapa, **para poder ver la descripción de cada historia, se tienen que poner el cursor sobre la historia**, adjuntamos imágenes del html donde se ven los Sprint y las historias para cada sprint:
+
+<img width="1372" height="637" alt="image" src="https://github.com/user-attachments/assets/ffd21708-119e-4397-a23a-1bb26bb73f35" />
+
+<img width="1370" height="818" alt="image" src="https://github.com/user-attachments/assets/a1ceafe0-9c80-4aef-bd0f-0e473b2e2a3d" />
+
+### Html donde se pueden ver mejor el user story map:
+[user-story-mapping.html](https://github.com/user-attachments/files/25239261/user-story-mapping.html)
+
+
+---
 
 # Sección 4.Diseño de la Arquitectura
 
