@@ -123,7 +123,7 @@ El sistema será utilizado en un entorno académico e investigativo, como herram
 - Empresa: Software libre y de codigo abierto
 - Costo: 0 USD
 
-- Qué ofrece:
+**Qué ofrece:**
 
 * Análisis geográfico.
 
@@ -131,7 +131,7 @@ El sistema será utilizado en un entorno académico e investigativo, como herram
 
 * Plugins para evaluación multicriterio.
 
-- Diferencia con nuestro proyecto:
+**Diferencia con nuestro proyecto:**
 
 * Mientras QGIS es una plataforma flexible y general, nuestro sistema está diseñado como una herramienta especializada y simplificada para un caso de uso concreto.
 
@@ -139,7 +139,7 @@ El sistema será utilizado en un entorno académico e investigativo, como herram
 - Empresa: EMD International
 - Costo: 1800 USD/Año
 
-- Qué ofrece:
+**Qué ofrece:**
 
 * Simulación técnica de parques eólicos.
 
@@ -147,7 +147,7 @@ El sistema será utilizado en un entorno académico e investigativo, como herram
 
 * Herramientas industriales.
 
-- Diferencia con nuestro proyecto:
+**Diferencia con nuestro proyecto:**
 
 WindPRO está diseñado para empresas del sector energético, pero sus licencias son muy caras, por lo que nuestro proyecto es mas atractivo al ser gratis.
 
