@@ -279,7 +279,584 @@ Registra la contribución de cada criterio al resultado final de idoneidad, prop
 
 <img width="884" height="943" alt="Prototipoeolico-2026-02-09_18-49" src="https://github.com/user-attachments/assets/2e60a5aa-eaf4-4a7e-a130-00786ede66d1" />
 
+## ARQUITECTURA DE COMPONENTES DEL SISTEMA
 
+---
+
+## 1. CAPA DE PRESENTACIÓN
+
+### 1.1 Interface de Usuario (UI)
+**Descripción:** Componente que proporciona la interfaz gráfica principal para interacción del usuario con el sistema.
+
+**Funcionalidades:**
+- Gestión de usuarios y autenticación
+- Creación y edición de proyectos
+- Configuración de criterios y jerarquías
+- Ingreso de matrices de comparación pareada (Saaty)
+
+**Tecnologías Propuestas:**
+- **Framework:** React 18+ con TypeScript
+- **UI Components:** Material-UI (MUI) v5 o Ant Design
+- **State Management:** Redux Toolkit o Zustand
+- **Form Management:** React Hook Form + Yup/Zod validation
+- **HTTP Client:** Axios o React Query
+
+**Interfaces:**
+- Consume API REST del Gateway
+- Comunica con el módulo de autenticación
+- Interactúa con el Dashboard de Visualización
+
+---
+
+### 1.2 Dashboard de Visualización
+**Descripción:** Componente especializado en la presentación de resultados de análisis mediante gráficos y reportes interactivos.
+
+**Funcionalidades:**
+- Visualización de pesos calculados por criterio
+- Gráficos de consistencia y matrices AHP
+- Reportes de resultados de idoneidad
+- Dashboards personalizables por proyecto
+
+**Tecnologías Propuestas:**
+- **Gráficos:** Recharts, Chart.js o D3.js
+- **Tablas Avanzadas:** AG-Grid o TanStack Table
+- **Exportación:** jsPDF, ExcelJS
+- **Framework Base:** React 18+
+
+**Interfaces:**
+- Consume API REST para datos de análisis
+- Se integra con el Visualizador de Mapas
+- Utiliza servicios de caché para optimización
+
+---
+
+### 1.3 Visualizador de Mapas H3
+**Descripción:** Componente especializado en renderizar mapas interactivos con celdas hexagonales H3 y resultados geoespaciales.
+
+**Funcionalidades:**
+- Visualización de celdas H3 con codificación por color según idoneidad
+- Mapas de calor de resultados
+- Interacción con celdas (tooltips, detalles)
+- Filtros espaciales y temporales
+
+**Tecnologías Propuestas:**
+- **Librería de Mapas:** Deck.gl (recomendado para H3) o Leaflet
+- **H3 JavaScript:** h3-js (biblioteca oficial de Uber)
+- **Base Maps:** Mapbox GL JS o OpenStreetMap
+- **Framework:** React 18+ con react-map-gl
+
+**Interfaces:**
+- Consulta Almacén H3 Geoespacial
+- Consume API para resultados de análisis
+- Interactúa con servicios de geocodificación
+
+---
+
+## 2. CAPA DE APLICACIÓN
+
+### 2.1 API REST Gateway
+**Descripción:** Punto de entrada unificado para todas las peticiones del cliente. Gestiona enrutamiento, validación y orquestación de servicios.
+
+**Funcionalidades:**
+- Enrutamiento de peticiones
+- Validación de esquemas de entrada
+- Rate limiting y throttling
+- Logging y monitoreo de peticiones
+- Gestión de CORS
+
+**Tecnologías Propuestas:**
+- **Framework:** Node.js con Express.js o Fastify
+- **Alternativa:** Python con FastAPI o Flask
+- **Documentación:** Swagger/OpenAPI 3.0
+- **Validación:** Joi (Node.js) o Pydantic (Python)
+- **Autenticación:** JWT (JSON Web Tokens)
+
+**Interfaces:**
+- Recibe peticiones HTTP/HTTPS de la capa de presentación
+- Comunica con todos los servicios de la capa de negocio
+- Integra módulo de autenticación
+
+---
+
+### 2.2 Módulo de Autenticación
+**Descripción:** Gestiona la seguridad, autenticación y autorización de usuarios.
+
+**Funcionalidades:**
+- Login/Logout de usuarios
+- Gestión de sesiones
+- Control de acceso basado en roles (RBAC)
+- Recuperación de contraseñas
+- Auditoría de accesos
+
+**Tecnologías Propuestas:**
+- **Autenticación:** JWT + Refresh Tokens
+- **Encriptación:** bcrypt o Argon2
+- **Framework:** Passport.js (Node.js) o Auth0
+- **Cache de Sesiones:** Redis
+- **Opcional:** OAuth 2.0, SSO
+
+**Interfaces:**
+- Consume Base de Datos Relacional
+- Utiliza Cache Redis para tokens
+- Provee middleware al API Gateway
+
+---
+
+### 2.3 Gestor de Proyectos
+**Descripción:** Administra el ciclo de vida completo de proyectos de análisis multicriterio.
+
+**Funcionalidades:**
+- CRUD de proyectos
+- Gestión de criterios y jerarquías
+- Versionamiento de configuraciones
+- Historial de análisis ejecutados
+- Exportación de proyectos
+
+**Tecnologías Propuestas:**
+- **Backend:** Node.js/Express o Python/FastAPI
+- **ORM:** Sequelize (Node.js) o SQLAlchemy (Python)
+- **Validación:** Joi o Pydantic
+- **Almacenamiento:** PostgreSQL
+
+**Interfaces:**
+- Expone endpoints REST al Gateway
+- Persiste datos en Base de Datos Relacional
+- Comunica con Motor AHP para ejecuciones
+
+---
+
+## 3. CAPA DE LÓGICA DE NEGOCIO
+
+### 3.1 Motor AHP - Análisis Multicriterio
+**Descripción:** Núcleo del sistema que implementa el proceso analítico jerárquico (AHP) y coordina el análisis multicriterio.
+
+**Funcionalidades:**
+- Construcción de jerarquía de criterios
+- Procesamiento de matrices de comparación pareada
+- Cálculo de vectores propios (eigenvectors)
+- Síntesis de prioridades
+- Generación de rankings de alternativas
+
+**Tecnologías Propuestas:**
+- **Lenguaje:** Python 3.10+
+- **Librerías Matemáticas:** NumPy, SciPy
+- **AHP Libraries:** pyAHP o implementación custom
+- **Framework:** FastAPI para microservicio
+- **Procesamiento:** Pandas para manejo de datos
+
+**Interfaces:**
+- Recibe peticiones del API Gateway
+- Utiliza Calculador de Pesos
+- Invoca Validador de Consistencia
+- Comunica con Procesador H3
+- Persiste resultados en BD
+
+---
+
+### 3.2 Calculador de Pesos
+**Descripción:** Componente especializado en el cálculo de pesos y prioridades de criterios.
+
+**Funcionalidades:**
+- Cálculo de pesos locales por nivel jerárquico
+- Cálculo de pesos globales
+- Normalización de vectores
+- Agregación de pesos en estructuras jerárquicas
+
+**Tecnologías Propuestas:**
+- **Lenguaje:** Python 3.10+
+- **Computación Numérica:** NumPy, SciPy
+- **Optimización:** scipy.optimize
+- **Testing:** pytest para validación de algoritmos
+
+**Interfaces:**
+- Invocado por Motor AHP
+- Lee matrices desde BD
+- Persiste pesos calculados
+- Notifica al Servicio de Ponderación
+
+---
+
+### 3.3 Validador de Consistencia
+**Descripción:** Valida la coherencia lógica de las comparaciones pareadas mediante el Ratio de Consistencia (CR).
+
+**Funcionalidades:**
+- Cálculo del Índice de Consistencia (CI)
+- Cálculo del Ratio de Consistencia (CR)
+- Validación contra umbral (CR < 0.10)
+- Identificación de inconsistencias críticas
+- Sugerencias de ajuste
+
+**Tecnologías Propuestas:**
+- **Lenguaje:** Python 3.10+
+- **Álgebra Lineal:** NumPy, SciPy
+- **Análisis:** Pandas
+- **Validación:** Implementación de algoritmos AHP estándar
+
+**Interfaces:**
+- Invocado por Motor AHP
+- Accede a matrices AHP desde BD
+- Retorna métricas de consistencia
+- Puede bloquear ejecuciones inconsistentes
+
+---
+
+### 3.4 Motor de Explicabilidad XAI
+**Descripción:** Genera explicaciones interpretables sobre cómo cada criterio contribuyó al resultado final.
+
+**Funcionalidades:**
+- Cálculo de contribuciones por criterio
+- Análisis de sensibilidad
+- Generación de explicaciones en lenguaje natural
+- Visualización de importancia de características
+- Trazabilidad de decisiones
+
+**Tecnologías Propuestas:**
+- **Lenguaje:** Python 3.10+
+- **XAI Libraries:** SHAP, LIME (si hay ML), o custom
+- **Análisis:** Pandas, NumPy
+- **NLG:** Templates o LLM APIs para explicaciones textuales
+- **Framework:** FastAPI
+
+**Interfaces:**
+- Recibe resultados del Motor AHP
+- Accede a pesos y criterios desde BD
+- Genera registros de explicabilidad
+- Provee datos al Dashboard
+
+---
+
+### 3.5 Servicio de Ponderación
+**Descripción:** Aplica los pesos calculados a las alternativas geoespaciales para generar puntuaciones finales.
+
+**Funcionalidades:**
+- Ponderación lineal de criterios
+- Agregación de puntuaciones
+- Normalización de resultados
+- Clasificación de idoneidad
+- Ranking de celdas H3
+
+**Tecnologías Propuestas:**
+- **Lenguaje:** Python 3.10+
+- **Procesamiento:** Pandas, NumPy
+- **Paralelización:** Dask o multiprocessing para grandes volúmenes
+- **Framework:** FastAPI
+
+**Interfaces:**
+- Recibe pesos del Calculador de Pesos
+- Obtiene datos espaciales del Procesador H3
+- Genera Resultados de Idoneidad
+- Persiste en BD
+
+---
+
+## 4. CAPA DE PROCESAMIENTO GEOESPACIAL
+
+### 4.1 Procesador H3
+**Descripción:** Componente central para operaciones con el sistema de indexación espacial hexagonal H3 de Uber.
+
+**Funcionalidades:**
+- Conversión de coordenadas a índices H3
+- Agregación espacial multinivel
+- Operaciones de vecindad (k-ring, hex-ring)
+- Gestión de resoluciones H3 (0-15)
+- Compactación de celdas
+
+**Tecnologías Propuestas:**
+- **Lenguaje:** Python 3.10+
+- **Librería H3:** h3-py (binding oficial)
+- **Geoespacial:** GeoPandas, Shapely
+- **Performance:** NumPy para operaciones vectorizadas
+- **Framework:** FastAPI
+
+**Interfaces:**
+- Invocado por Motor AHP
+- Comunica con Calculador Geoespacial
+- Consume Servicios Externos (elevación, geocoding)
+- Persiste en Almacén H3
+
+---
+
+### 4.2 Calculador Geoespacial
+**Descripción:** Realiza cálculos geométricos y analíticos sobre geometrías espaciales.
+
+**Funcionalidades:**
+- Cálculo de distancias (Haversine, Vincenty)
+- Análisis de proximidad
+- Operaciones de buffer y área de influencia
+- Intersecciones espaciales
+- Transformaciones de coordenadas
+
+**Tecnologías Propuestas:**
+- **Lenguaje:** Python 3.10+
+- **Geoespacial:** GeoPandas, Shapely, Fiona
+- **Proyecciones:** pyproj
+- **Cálculos:** NumPy, SciPy
+- **Opcional:** PostGIS para operaciones complejas
+
+**Interfaces:**
+- Invocado por Procesador H3
+- Accede a geometrías del Almacén H3
+- Retorna métricas espaciales
+- Puede consultar servicios de elevación
+
+---
+
+### 4.3 Agregador Espacial
+**Descripción:** Consolida y agrega datos de múltiples celdas H3 a diferentes niveles de resolución.
+
+**Funcionalidades:**
+- Agregación jerárquica de celdas H3
+- Estadísticas espaciales (media, suma, max, min)
+- Resampleo espacial
+- Compactación y descompactación H3
+- Generación de hot spots
+
+**Tecnologías Propuestas:**
+- **Lenguaje:** Python 3.10+
+- **Procesamiento:** Pandas, GeoPandas
+- **H3:** h3-py
+- **Estadística:** NumPy, SciPy
+- **Paralelización:** Dask para grandes volúmenes
+
+**Interfaces:**
+- Colabora con Procesador H3
+- Lee/escribe en Almacén H3
+- Retorna datos agregados al Motor AHP
+- Puede alimentar al Dashboard
+
+---
+
+## 5. CAPA DE DATOS
+
+### 5.1 Base de Datos Relacional
+**Descripción:** Almacenamiento principal estructurado para entidades del negocio.
+
+**Esquema:** 
+- Tablas: Usuario, Proyecto, Criterio, Análisis_Ejecución, Peso_Criterio_Calculado, Matriz_Comparación_AHP, Explicabilidad_XAI, Resultado_Idoneidad
+
+**Tecnologías Propuestas:**
+- **RDBMS:** PostgreSQL 15+ (recomendado) o MySQL 8+
+- **Extensión Geoespacial:** PostGIS (para queries espaciales avanzadas)
+- **ORM:** Sequelize, SQLAlchemy, o Prisma
+- **Migraciones:** Alembic, Sequelize CLI, o Liquibase
+- **Backup:** pg_dump, Barman
+
+**Características:**
+- Índices en claves foráneas y campos de búsqueda frecuente
+- Constraints de integridad referencial
+- Triggers para auditoría
+- Particionamiento por proyecto o fecha (opcional)
+
+---
+
+### 5.2 Cache Redis
+**Descripción:** Sistema de caché en memoria para optimización de rendimiento.
+
+**Funcionalidades:**
+- Caché de sesiones de usuario
+- Caché de resultados de análisis frecuentes
+- Caché de tokens JWT
+- Rate limiting
+- Pub/Sub para notificaciones en tiempo real
+
+**Tecnologías Propuestas:**
+- **Sistema:** Redis 7+ o Redis Stack
+- **Cliente Node.js:** ioredis o node-redis
+- **Cliente Python:** redis-py
+- **Gestión:** Redis Commander o RedisInsight
+- **Opcional:** Redis Cluster para alta disponibilidad
+
+**Configuración:**
+- TTL configurable por tipo de dato
+- Políticas de evicción (LRU)
+- Persistencia opcional (RDB/AOF)
+
+---
+
+### 5.3 Almacén H3 Geoespacial
+**Descripción:** Base de datos optimizada para almacenar y consultar índices H3 y datos geoespaciales.
+
+**Funcionalidades:**
+- Almacenamiento de celdas H3 con atributos
+- Índices espaciales optimizados
+- Queries espaciales rápidas
+- Manejo de múltiples resoluciones H3
+- Metadatos geográficos (región, elevación)
+
+**Tecnologías Propuestas:**
+**Opción 1 - PostgreSQL + PostGIS:**
+- PostgreSQL 15+ con extensión PostGIS 3+
+- Índices GiST/BRIN para geometrías
+- Tabla específica: Celda_H3
+
+**Opción 2 - Base de Datos Especializada:**
+- **TimescaleDB:** Para series temporales de datos espaciales
+- **MongoDB:** Con índices geoespaciales 2dsphere
+- **ClickHouse:** Para analytics de alto volumen
+
+**Recomendación:** PostgreSQL + PostGIS por:
+- Integración nativa con H3 mediante extensiones
+- Soporte robusto de geometrías
+- Queries SQL estándar
+- Transacciones ACID
+
+---
+
+## 6. SERVICIOS EXTERNOS
+
+### 6.1 Servicio de Geocodificación
+**Descripción:** Convierte direcciones o nombres de lugares a coordenadas geográficas y viceversa.
+
+**Funcionalidades:**
+- Geocodificación directa (dirección → coordenadas)
+- Geocodificación inversa (coordenadas → dirección)
+- Búsqueda de lugares
+- Autocompletado de direcciones
+
+**Tecnologías Propuestas:**
+**APIs Comerciales:**
+- Google Maps Geocoding API
+- Mapbox Geocoding API
+- Here Geocoding API
+
+**Alternativas Open Source:**
+- Nominatim (OpenStreetMap)
+- Pelias (autohosteado)
+- Photon
+
+**Recomendación:** 
+- Mapbox (balance costo/calidad) o Google Maps (máxima precisión)
+- Nominatim como respaldo gratuito
+
+---
+
+### 6.2 Servicio de Elevación
+**Descripción:** Proporciona datos de elevación (altura sobre el nivel del mar) para coordenadas geográficas.
+
+**Funcionalidades:**
+- Consulta de elevación por coordenada
+- Batch queries para múltiples puntos
+- Perfiles de elevación para rutas
+- Resolución de datos variable (SRTM, ASTER)
+
+**Tecnologías Propuestas:**
+**APIs Comerciales:**
+- Google Maps Elevation API
+- Mapbox Tilequery API
+
+**Alternativas Open Source:**
+- Open-Elevation (autohosteado)
+- SRTM datasets descargables (90m, 30m, 10m)
+- Mapzen Terrain Tiles
+
+**Recomendación:**
+- Open-Elevation con datasets SRTM para autonomía
+- Google/Mapbox como respaldo para mayor precisión
+
+---
+
+## 7. COMPONENTES TRANSVERSALES
+
+### 7.1 Logger y Monitoreo
+**Tecnologías:**
+- **Logging:** Winston (Node.js), Loguru (Python)
+- **Agregación:** ELK Stack (Elasticsearch, Logstash, Kibana)
+- **APM:** New Relic, Datadog, o Prometheus + Grafana
+- **Trazabilidad:** OpenTelemetry, Jaeger
+
+---
+
+### 7.2 Message Queue (Opcional)
+**Descripción:** Para procesamiento asíncrono de análisis complejos.
+
+**Tecnologías:**
+- RabbitMQ o Apache Kafka
+- Celery (Python) para workers
+- Bull/BullMQ (Node.js)
+
+---
+
+### 7.3 File Storage
+**Descripción:** Almacenamiento de archivos exportados, importados, o recursos.
+
+**Tecnologías:**
+- Amazon S3, Google Cloud Storage, MinIO
+- Sistema de archivos local con nginx para desarrollo
+
+---
+
+## RESUMEN DE STACK TECNOLÓGICO RECOMENDADO
+
+### Frontend
+- React 18 + TypeScript
+- Material-UI o Ant Design
+- Deck.gl + Mapbox para visualización H3
+- Redux Toolkit
+- React Query
+
+### Backend
+- **API Gateway:** Node.js + Express o Python + FastAPI
+- **Servicios de Negocio:** Python 3.10+ con FastAPI
+- **Autenticación:** JWT + Redis
+
+### Datos
+- **RDBMS:** PostgreSQL 15 + PostGIS
+- **Cache:** Redis 7
+- **ORM:** SQLAlchemy (Python) o Prisma (Node.js)
+
+### Geoespacial
+- h3-py (Python H3)
+- GeoPandas, Shapely
+- PostGIS
+
+### Cálculo Científico
+- NumPy, SciPy, Pandas
+- pyAHP o implementación custom
+
+### DevOps
+- Docker + Docker Compose
+- CI/CD: GitHub Actions o GitLab CI
+- Monitoreo: Prometheus + Grafana
+- Logs: ELK Stack
+
+---
+
+## PATRONES ARQUITECTÓNICOS APLICADOS
+
+1. **Arquitectura en Capas:** Separación clara de responsabilidades
+2. **Microservicios:** Componentes independientes y escalables
+3. **API Gateway Pattern:** Punto de entrada único
+4. **Repository Pattern:** Abstracción de acceso a datos
+5. **Cache-Aside Pattern:** Optimización de consultas frecuentes
+6. **Service Layer Pattern:** Lógica de negocio encapsulada
+7. **Hexagonal Architecture:** Independencia de frameworks externos
+
+---
+
+## CONSIDERACIONES DE ESCALABILIDAD
+
+1. **Horizontal:** Servicios sin estado, load balancing
+2. **Vertical:** Optimización de queries, índices estratégicos
+3. **Cache:** Multinivel (navegador, Redis, DB)
+4. **Async Processing:** Colas para análisis pesados
+5. **CDN:** Para assets estáticos
+6. **Database Sharding:** Si volumen de proyectos crece significativamente
+
+---
+
+## SEGURIDAD
+
+1. **Autenticación:** JWT con refresh tokens
+2. **Autorización:** RBAC a nivel de API
+3. **Encriptación:** HTTPS/TLS, bcrypt para passwords
+4. **SQL Injection:** ORM parameterizado
+5. **XSS/CSRF:** Sanitización, tokens CSRF
+6. **Rate Limiting:** Por IP/usuario en API Gateway
+7. **Secrets Management:** Variables de entorno, Vault
+
+---
+
+<img width="2319" height="1114" alt="diagrama_componentes" src="https://github.com/user-attachments/assets/ffa50719-f05d-4f4a-849c-9261478c51bf" />
 
 
 # Sección 5. Diseño de Interfaces
