@@ -24,7 +24,7 @@ Finalmente, se dejó clara la línea base mínima del producto (versión 0.1):
 
 En conclusión, el objetivo principal en esta etapa es construir un prototipo funcional que aplique correctamente el modelo AHP y lo visualice en un mapa con H3, asegurando que el sistema sea flexible para futuras mejoras.
 
-# Evidencia
+## Evidencia
 
 <img src="https://github.com/user-attachments/assets/b66117a8-3766-428e-af82-5d4aabe6b272" width="500">
 
