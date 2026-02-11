@@ -7,7 +7,14 @@ El sector de investigación de la Universidad EAFIT, requiere un software que le
 Por ello, el cliente necesita un sistema que integre información relevante como características del terreno, restricciones ambientales y cercanía a redes eléctricas, y que procese estos datos mediante algoritmos para generar recomendaciones claras y visuales sobre las mejores ubicaciones posibles. Sumándole a esto que los resultados puedan visualizarse en mapas interactivos y gráficos que faciliten la toma de decisiones técnicas y estratégicas.
 
 ## Personas y roles del proyecto
---------------------------------------------------
+
+| Foto | Nombre | Rol |
+|------|--------|------|
+|  | Emmanuel Castrillón | Scrum Master |
+|  | Mateo Sepúlveda | Backend |
+|  | Erick Guerrero | Backend |
+|  | Fabian Buritica | Frontend |
+| <img src="https://github.com/user-attachments/assets/36591e7f-d225-42b8-b5a0-4b6cb96c3202" width="100">| Andres Toro | Frontend |
 
 ## Público objetivo y contexto
 
@@ -28,6 +35,7 @@ El sistema será utilizado en un entorno académico e investigativo, como herram
 * Plataforma de visualización cartográfica
 * Modelo multicriterio implementado en software
 
+<img width="1195" height="408" alt="Captura de pantalla 2026-02-10 203948" src="https://github.com/user-attachments/assets/1b204b9c-c685-4702-be99-4880dfefec9e" />
 
 ## Descripción del proceso de interacción
 
