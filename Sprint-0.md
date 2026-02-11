@@ -13,9 +13,8 @@ Por ello, el cliente necesita un sistema que integre información relevante como
 | <img src="https://github.com/user-attachments/assets/6b239fa6-cf9f-4e26-8464-51687debf205" width="100">| Emmanuel Alvarez | ealvarezc1@eafit.edu.co | Scrum Master |
 |  | Mateo Sepúlveda | msepulvede@eafit.edu.co | Backend |
 |  | Erick Guerrero | eeguerrerr@eafit.edu.co | Backend |
-|  
-| Fabian Buritica | faburiticc@eafit.edu.co | Frontend |
-| <img src="https://github.com/user-attachments/assets/36591e7f-d225-42b8-b5a0-4b6cb96c3202" width="100">| Andres Toro | aftoroo@eafit.edu.co | Frontend |
+|  | Fabian Buritica | faburiticc@eafit.edu.co | Frontend |
+| <img src="https://github.com/user-attachments/assets/36591e7f-d225-42b8-b5a0-4b6cb96c3202" width="100">| Andres Toro | aftoroo@eafit.edu.co | Frontend|
 
 ## Público objetivo y contexto
 
