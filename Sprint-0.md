@@ -153,23 +153,22 @@ WindPRO está diseñado para empresas del sector energético, pero sus licencias
 
 ---
 
-## Functional Requirements (FR)
+## Requisitos Funcionales (RF)
 
-This section describes the core functionalities that the **DSS Prototype** must provide in order to support the identification of suitable areas for wind farm installation using the **Analytic Hierarchy Process (AHP)**.
+Esta sección describe las funcionalidades principales que el **Prototipo DSS** debe proporcionar para apoyar la identificación de áreas adecuadas para la instalación de parques eólicos utilizando el **Proceso Analítico Jerárquico (AHP)**.
 
-| ID | Functional Requirement | Description |
-|----|------------------------|-------------|
-| FR-01 | Project Creation | The system shall allow users to create and manage analysis projects that define a specific study area and evaluation context. |
-| FR-02 | Criteria Definition | The system shall allow users to define evaluation criteria (e.g., wind potential, environmental constraints, infrastructure proximity). |
-| FR-03 | Pairwise Criteria Comparison | The system shall allow users to define pairwise comparisons between criteria according to the AHP methodology. |
-| FR-04 | Geospatial Area Selection | The system shall allow users to define or select a geographic area of interest for regional analysis. |
-| FR-05 | H3 Spatial Discretization | The system shall discretize the selected geographic area into H3 hexagonal spatial units for spatial consistency. |
-| FR-06 | AHP Execution | The system shall execute the Analytic Hierarchy Process (AHP) to derive normalized criteria weights and evaluate suitability. |
-| FR-07 | Suitability Scoring | The system shall compute a suitability score for each H3 spatial unit based on AHP-derived weights. |
-| FR-08 | Suitability Classification | The system shall classify spatial units into qualitative suitability levels (e.g., suitable, moderately suitable, not suitable). |
-| FR-09 | Result Presentation | The system shall present analysis results in a clear and interpretable format suitable for academic evaluation. |
-| FR-10 | AHP Traceability | The system shall store pairwise comparison matrices, derived weights, and consistency ratios to support result transparency and reproducibility. |
-
+| ID | Requisito Funcional | Descripción |
+|----|---------------------|-------------|
+| RF-01 | Creación de Proyecto | El sistema deberá permitir a los usuarios crear y gestionar proyectos de análisis que definan un área de estudio específica y un contexto de evaluación. |
+| RF-02 | Definición de Criterios | El sistema deberá permitir a los usuarios definir criterios de evaluación (por ejemplo, potencial eólico, restricciones ambientales, proximidad a infraestructura). |
+| RF-03 | Comparación por Pares de Criterios | El sistema deberá permitir a los usuarios definir comparaciones por pares entre criterios de acuerdo con la metodología AHP. |
+| RF-04 | Selección de Área Geoespacial | El sistema deberá permitir a los usuarios definir o seleccionar un área geográfica de interés para el análisis regional. |
+| RF-05 | Discretización Espacial H3 | El sistema deberá discretizar el área geográfica seleccionada en unidades espaciales hexagonales H3 para mantener la consistencia espacial. |
+| RF-06 | Ejecución del AHP | El sistema deberá ejecutar el Proceso Analítico Jerárquico (AHP) para derivar los pesos normalizados de los criterios y evaluar la idoneidad. |
+| RF-07 | Cálculo de Puntaje de Idoneidad | El sistema deberá calcular un puntaje de idoneidad para cada unidad espacial H3 basado en los pesos derivados del AHP. |
+| RF-08 | Clasificación de Idoneidad | El sistema deberá clasificar las unidades espaciales en niveles cualitativos de idoneidad (por ejemplo, adecuada, moderadamente adecuada, no adecuada). |
+| RF-09 | Presentación de Resultados | El sistema deberá presentar los resultados del análisis en un formato claro e interpretable, adecuado para evaluación académica. |
+| RF-10 | Trazabilidad del AHP | El sistema deberá almacenar las matrices de comparación por pares, los pesos derivados y los índices de consistencia para garantizar la transparencia y reproducibilidad de los resultados. |
 ---
 
 # Sección 3. User Storing Mapping
