@@ -96,9 +96,9 @@ This section describes the core functionalities that the **DSS Prototype** must 
 ---
 
 
-# Diseño de la Arquitectura
+# Sección 4.Diseño de la Arquitectura
 
-##MVP Scope
+## MVP Scope
 
 The Minimum Viable Product (MVP) of the system will focus on **supporting preliminary territorial suitability analysis for the installation of wind farms**, enabling users to identify potential zones in a fast and well-supported manner.
 
@@ -123,13 +123,7 @@ This scope allows validation of the system’s value as a decision support tool 
 
 ---
 
-# System Dimensions and Non-Functional Requirements
-
-This section defines the operational boundaries and quality attributes of the **DSS Prototype**. As a research-oriented academic prototype developed for Universidad EAFIT, the focus is on functional validation and methodological accuracy rather than technological or industrial deployment decisions.
-
----
-
-## 1. System Dimensions
+## System Dimensions
 
 The following metrics define the expected scale and capacity of the prototype during its evaluation phase:
 
@@ -194,6 +188,7 @@ Domain modeling describes the main entities that compose the decision support sy
 
 
 
+# Sección 5. Diseño de Interfaces
 
 Mockup: Las variables son de muestra, al igual que los hexágonos son una simulación del sistema de indexación h3
 
