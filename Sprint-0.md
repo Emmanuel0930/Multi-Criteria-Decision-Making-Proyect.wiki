@@ -101,6 +101,56 @@ El sistema será utilizado en un entorno académico e investigativo, como herram
 - Erick Eduardo Guerrero Roca
 - Mateo Sepúlveda Escobar
 
+## Análisis de la Competencia
+
+**ArcGIS**
+- Empresa: Esri
+- Costo: 700 USD/Año
+
+- Qué ofrece:
+
+* Análisis geográfico.
+
+* Gestión de capas espaciales.
+
+* Plugins para evaluación multicriterio.
+
+- Diferencia con nuestro proyecto:
+
+* QGIS es una herramienta general de SIG que requiere conocimientos técnicos. Nuestro sistema propone un flujo más guiado y enfocado específicamente en la evaluación de granjas eólicas dentro de un contexto académico.
+
+**QGIS**
+- Empresa: Software libre y de codigo abierto
+- Costo: 0 USD
+
+- Qué ofrece:
+
+* Análisis geográfico.
+
+* Gestión de capas espaciales.
+
+* Plugins para evaluación multicriterio.
+
+- Diferencia con nuestro proyecto:
+
+* Mientras QGIS es una plataforma flexible y general, nuestro sistema está diseñado como una herramienta especializada y simplificada para un caso de uso concreto.
+
+**WindPRO**
+- Empresa: EMD International
+- Costo: 1800 USD/Año
+
+- Qué ofrece:
+
+* Simulación técnica de parques eólicos.
+
+* Cálculos avanzados de producción energética.
+
+* Herramientas industriales.
+
+- Diferencia con nuestro proyecto:
+
+WindPRO está diseñado para empresas del sector energético, pero sus licencias son muy caras, por lo que nuestro proyecto es mas atractivo al ser gratis.
+
 ## Non-Functional Requirements (NFR)
 
 The quality attributes of the system are defined independently of any specific implementation technology:
