@@ -10,7 +10,7 @@ Por ello, el cliente necesita un sistema que integre información relevante como
 
 | Foto | Nombre | Rol |
 |------|--------|------|
-| <img src="https://github.com/user-attachments/assets/6b239fa6-cf9f-4e26-8464-51687debf205" width="100">| Emmanuel Castrillón | Scrum Master |
+| <img src="https://github.com/user-attachments/assets/6b239fa6-cf9f-4e26-8464-51687debf205" width="100">| Emmanuel Alvarez | Scrum Master |
 |  | Mateo Sepúlveda | Backend |
 |  | Erick Guerrero | Backend |
 |  | Fabian Buritica | Frontend |
