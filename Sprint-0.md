@@ -55,8 +55,50 @@ El sistema será utilizado en un entorno académico e investigativo, como herram
 
 * **Granja eólica:** Infraestructura destinada a la generación de energía eléctrica a partir del aprovechamiento del viento.
 
+# Sección 2. Determinación de necesidades
 
-# MVP Scope
+## Non-Functional Requirements (NFR)
+
+The quality attributes of the system are defined independently of any specific implementation technology:
+
+| ID | Attribute | Description |
+|----|-----------|-------------|
+| NFR-01 | Usability | The prototype shall provide a clear and understandable interaction flow, allowing users to configure criteria and interpret results without requiring specialized GIS expertise. |
+| NFR-02 | Performance | The system should execute geospatial processing and multicriteria evaluation efficiently enough to support interactive academic exploration. |
+| NFR-03 | Traceability (XAI) | The system must record all criteria, weights, and parameters used in each analysis, providing explanations that justify the final suitability scores. |
+| NFR-04 | Extensibility | The design should allow the conceptual integration of additional criteria, datasets, or evaluation methods in future academic iterations. |
+| NFR-05 | Maintainability | The prototype should follow a modular and well-documented structure to facilitate updates or modifications by future development teams. |
+| NFR-06 | Security | The system shall include basic access control mechanisms to prevent unauthorized modification of analysis configurations and results. |
+| NFR-07 | Portability | The prototype should be deployable or executable across common academic computing environments without strict platform dependencies. |
+| NFR-08 | Reproducibility | The system must generate consistent results when executed multiple times with identical input parameters and datasets. |
+| NFR-09 | Scalability | The system architecture shall conceptually support an increased number of criteria or spatial units without altering the core analysis workflow. |
+| NFR-10 | Availability | The prototype shall be available during scheduled evaluation and demonstration periods within the academic context. |
+
+---
+
+## Functional Requirements (FR)
+
+This section describes the core functionalities that the **DSS Prototype** must provide in order to support the identification of suitable areas for wind farm installation using the **Analytic Hierarchy Process (AHP)**.
+
+| ID | Functional Requirement | Description |
+|----|------------------------|-------------|
+| FR-01 | Project Creation | The system shall allow users to create and manage analysis projects that define a specific study area and evaluation context. |
+| FR-02 | Criteria Definition | The system shall allow users to define evaluation criteria (e.g., wind potential, environmental constraints, infrastructure proximity). |
+| FR-03 | Pairwise Criteria Comparison | The system shall allow users to define pairwise comparisons between criteria according to the AHP methodology. |
+| FR-04 | Geospatial Area Selection | The system shall allow users to define or select a geographic area of interest for regional analysis. |
+| FR-05 | H3 Spatial Discretization | The system shall discretize the selected geographic area into H3 hexagonal spatial units for spatial consistency. |
+| FR-06 | AHP Execution | The system shall execute the Analytic Hierarchy Process (AHP) to derive normalized criteria weights and evaluate suitability. |
+| FR-07 | Suitability Scoring | The system shall compute a suitability score for each H3 spatial unit based on AHP-derived weights. |
+| FR-08 | Suitability Classification | The system shall classify spatial units into qualitative suitability levels (e.g., suitable, moderately suitable, not suitable). |
+| FR-09 | Result Presentation | The system shall present analysis results in a clear and interpretable format suitable for academic evaluation. |
+| FR-10 | AHP Traceability | The system shall store pairwise comparison matrices, derived weights, and consistency ratios to support result transparency and reproducibility. |
+
+---
+
+
+# Diseño de la Arquitectura
+
+##MVP Scope
 
 The Minimum Viable Product (MVP) of the system will focus on **supporting preliminary territorial suitability analysis for the installation of wind farms**, enabling users to identify potential zones in a fast and well-supported manner.
 
@@ -108,43 +150,6 @@ The following metrics define the expected scale and capacity of the prototype du
 
 ---
 
-## 2. Non-Functional Requirements (NFR)
-
-The quality attributes of the system are defined independently of any specific implementation technology:
-
-| ID | Attribute | Description |
-|----|-----------|-------------|
-| NFR-01 | Usability | The prototype shall provide a clear and understandable interaction flow, allowing users to configure criteria and interpret results without requiring specialized GIS expertise. |
-| NFR-02 | Performance | The system should execute geospatial processing and multicriteria evaluation efficiently enough to support interactive academic exploration. |
-| NFR-03 | Traceability (XAI) | The system must record all criteria, weights, and parameters used in each analysis, providing explanations that justify the final suitability scores. |
-| NFR-04 | Extensibility | The design should allow the conceptual integration of additional criteria, datasets, or evaluation methods in future academic iterations. |
-| NFR-05 | Maintainability | The prototype should follow a modular and well-documented structure to facilitate updates or modifications by future development teams. |
-| NFR-06 | Security | The system shall include basic access control mechanisms to prevent unauthorized modification of analysis configurations and results. |
-| NFR-07 | Portability | The prototype should be deployable or executable across common academic computing environments without strict platform dependencies. |
-| NFR-08 | Reproducibility | The system must generate consistent results when executed multiple times with identical input parameters and datasets. |
-| NFR-09 | Scalability | The system architecture shall conceptually support an increased number of criteria or spatial units without altering the core analysis workflow. |
-| NFR-10 | Availability | The prototype shall be available during scheduled evaluation and demonstration periods within the academic context. |
-
----
-
-## Functional Requirements (FR)
-
-This section describes the core functionalities that the **DSS Prototype** must provide in order to support the identification of suitable areas for wind farm installation using the **Analytic Hierarchy Process (AHP)**.
-
-| ID | Functional Requirement | Description |
-|----|------------------------|-------------|
-| FR-01 | Project Creation | The system shall allow users to create and manage analysis projects that define a specific study area and evaluation context. |
-| FR-02 | Criteria Definition | The system shall allow users to define evaluation criteria (e.g., wind potential, environmental constraints, infrastructure proximity). |
-| FR-03 | Pairwise Criteria Comparison | The system shall allow users to define pairwise comparisons between criteria according to the AHP methodology. |
-| FR-04 | Geospatial Area Selection | The system shall allow users to define or select a geographic area of interest for regional analysis. |
-| FR-05 | H3 Spatial Discretization | The system shall discretize the selected geographic area into H3 hexagonal spatial units for spatial consistency. |
-| FR-06 | AHP Execution | The system shall execute the Analytic Hierarchy Process (AHP) to derive normalized criteria weights and evaluate suitability. |
-| FR-07 | Suitability Scoring | The system shall compute a suitability score for each H3 spatial unit based on AHP-derived weights. |
-| FR-08 | Suitability Classification | The system shall classify spatial units into qualitative suitability levels (e.g., suitable, moderately suitable, not suitable). |
-| FR-09 | Result Presentation | The system shall present analysis results in a clear and interpretable format suitable for academic evaluation. |
-| FR-10 | AHP Traceability | The system shall store pairwise comparison matrices, derived weights, and consistency ratios to support result transparency and reproducibility. |
-
----
 
 ## Domain Modeling
 
