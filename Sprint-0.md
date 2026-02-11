@@ -77,13 +77,21 @@ El sistema será utilizado en un entorno académico e investigativo, como herram
 
 9. Mostrar una explicación básica de cómo cada criterio influyó en el resultado.
 
-## Tecnicas Utilizadas
+**Tecnicas Utilizadas**
 
 1. Entrevista con el cliente para entender el problema actual.
 
 2. Revisión de la metodología AHP, para definir cómo se aplicaría en el sistema.
 
 3. Definición de escenarios de uso, imaginando cómo un usuario usaría la herramienta paso a paso.
+
+**Participantes**
+
+- Fabián Andrés Buriticá Cardozo
+- Andrés Felipe Toro Orrego
+- Emmanuel Álvarez Castrillón
+- Erick Eduardo Guerrero Roca
+- Mateo Sepúlveda Escobar
 
 ## Non-Functional Requirements (NFR)
 
