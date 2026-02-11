@@ -192,90 +192,90 @@ This section describes the core functionalities that the **DSS Prototype** must 
 
 # Sección 4.Diseño de la Arquitectura
 
-## MVP Scope
+## Alcance del MVP
 
-The Minimum Viable Product (MVP) of the system will focus on **supporting preliminary territorial suitability analysis for the installation of wind farms**, enabling users to identify potential zones in a fast and well-supported manner.
+El Producto Mínimo Viable (MVP) del sistema se centrará en **apoyar el análisis preliminar de idoneidad territorial para la instalación de parques eólicos**, permitiendo a los usuarios identificar zonas potenciales de forma rápida y con un soporte sólido.
 
-The MVP will include the following functionalities:
+El MVP incluirá las siguientes funcionalidades:
 
-- Creation and management of wind energy evaluation projects.
-- Definition of a geographic study area.
-- Selection of a limited set of predefined technical, environmental, and territorial criteria.
-- Assignment of criteria importance using the **Analytic Hierarchy Process (AHP)** through pairwise comparisons.
-- Execution of the suitability analysis over a territory discretized into hexagonal cells using the H3 index.
-- Visualization of results through spatial representations and classification of areas into suitability levels (optimal, moderate, and not suitable).
-- Access to results and basic explanations regarding the contribution of criteria to the final score.
+- Creación y gestión de proyectos de evaluación de energía eólica.
+- Definición de un área geográfica de estudio.
+- Selección de un conjunto limitado de criterios técnicos, ambientales y territoriales predefinidos.
+- Asignación de la importancia de los criterios mediante el **Proceso Analítico Jerárquico (PAJ)** mediante comparaciones por pares.
+- Ejecución del análisis de idoneidad sobre un territorio discretizado en celdas hexagonales mediante el índice H3.
+- Visualización de resultados mediante representaciones espaciales y clasificación de áreas en niveles de idoneidad (óptima, moderada y no idónea).
+- Acceso a los resultados y explicaciones básicas sobre la contribución de los criterios a la puntuación final.
 
-The MVP **does not include** in this phase:
-- Integration with real-time sensors or live data sources.
-- Advanced energy production calculations or performance simulations.
-- Automatic optimization of wind turbine placement.
-- Integration with external governmental or energy systems.
-- Economic or financial analysis of wind energy projects.
+El MVP **no incluye** en esta fase:
+- Integración con sensores en tiempo real ni fuentes de datos en tiempo real. - Cálculos avanzados de producción energética o simulaciones de rendimiento.
+- Optimización automática de la ubicación de aerogeneradores.
+- Integración con sistemas externos gubernamentales o energéticos.
+- Análisis económico o financiero de proyectos de energía eólica.
 
-This scope allows validation of the system’s value as a decision support tool for preliminary wind farm site selection.
-
----
-
-## System Dimensions
-
-The following metrics define the expected scale and capacity of the prototype during its evaluation phase:
-
-- **User Concurrency**  
-  The prototype is designed to support **1 to 5 concurrent analysis sessions**, intended for individual research workflows and small-group academic evaluation scenarios.
-
-- **Processing Response Time**  
-  The execution of the **Analytic Hierarchy Process (AHP)** should provide results in **less than 5 seconds** for a standard regional study, ensuring a smooth exploratory experience during demonstrations.
-
-- **Geospatial Data Volume**  
-  The system is optimized to process datasets discretized into **thousands of H3 hexagonal cells** at a medium spatial resolution suitable for regional analysis. For the prototype phase, the geographic scope is limited to selected pilot regions.
-
-- **Request Frequency**  
-  The system operates on an **on-demand execution model**. Analyses are triggered explicitly by the user and are not part of continuous or real-time processing.
-
-- **Operational Scope**  
-  The system is a **Decision Support System (DSS)** intended for academic research, methodological validation, and preliminary site suitability exploration. It functions as a proof-of-concept for wind energy location analysis.
+Este alcance permite validar el valor del sistema como herramienta de apoyo a la toma de decisiones para la selección preliminar del emplazamiento de un parque eólico.
 
 ---
 
+## Dimensiones del sistema
 
-## Domain Modeling
+Las siguientes métricas definen la escala y la capacidad previstas del prototipo durante su fase de evaluación:
 
-Domain modeling describes the main entities that compose the decision support system for identifying optimal areas for the installation of wind farms, as well as the relationships between them. The model represents the complete analysis workflow, from project management to the generation and explanation of results.
+- **Concurrencia de usuarios**
 
-### Main Entities
+El prototipo está diseñado para soportar **de 1 a 5 sesiones de análisis simultáneas**, pensadas para flujos de trabajo de investigación individuales y escenarios de evaluación académica en grupos pequeños.
 
-- **User**  
-  Represents the system users. A user can create and manage multiple wind energy analysis projects and holds a specific role within the platform.
+- **Tiempo de respuesta de procesamiento**
 
-- **Project**  
-  Corresponds to a specific wind farm suitability assessment. A project groups the general information of the analysis, the study area, and the criterion configurations required for its execution.
+La ejecución del **Proceso de Jerarquía Analítica (AHP)** debería proporcionar resultados en **menos de 5 segundos** para un estudio regional estándar, lo que garantiza una experiencia exploratoria fluida durante las demostraciones.
 
-- **Criterion**  
-  Defines the factors used to evaluate the suitability of an area, such as wind speed, environmental restrictions, or proximity to electrical infrastructure. Criteria are reusable across different projects.
+- **Volumen de Datos Geoespaciales**
+El sistema está optimizado para procesar conjuntos de datos discretizados en **miles de celdas hexagonales H3** con una resolución espacial media, adecuada para el análisis regional. En la fase de prototipo, el alcance geográfico se limita a regiones piloto seleccionadas.
 
-- **Model_Configuration**  
-  An intermediate entity that relates a project to its associated criteria, storing the **pairwise comparison values** required by the Analytic Hierarchy Process (AHP) to derive criteria weights.
+- **Frecuencia de Solicitud**
+El sistema opera con un **modelo de ejecución bajo demanda**. Los análisis son activados explícitamente por el usuario y no forman parte del procesamiento continuo o en tiempo real.
 
-- **Analysis_Execution**  
-  Represents the execution of an AHP-based multicriteria analysis for a given project. It stores information such as execution date, method used, and algorithm version.
+- **Alcance Operacional**
+El sistema es un **Sistema de Soporte de Decisiones (DSS)** diseñado para la investigación académica, la validación metodológica y la exploración preliminar de la idoneidad del emplazamiento. Funciona como una prueba de concepto para el análisis de la ubicación de la energía eólica.
 
-- **H3_Cell**  
-  Represents the spatial discretization of the territory using hexagonal cells based on the H3 index. Each cell corresponds to the minimum geographic unit of analysis.
+---
 
-- **Suitability_Result**  
-  Stores the analysis results for each H3 cell, including the overall score obtained and the final suitability classification (optimal, moderate, or not suitable).
+## Modelado de Dominio
 
-- **XAI_Explainability**  
-  Records the contribution of each criterion to the final suitability result, providing a technical justification that facilitates traceability and understanding of the decision-making process.
+El modelado de dominio describe las principales entidades que componen el sistema de soporte de decisiones para identificar áreas óptimas para la instalación de parques eólicos, así como las relaciones entre ellas. El modelo representa el flujo de trabajo completo del análisis, desde la gestión del proyecto hasta la generación y explicación de los resultados.
 
-### Domain Relationships
+### Entidades Principales
 
-- A **User** can manage one or more **Projects**.
-- A **Project** can have multiple criterion configurations through **Model_Configuration**.
-- A **Project** can be executed multiple times through different **Analysis_Execution** instances.
-- Each **Analysis_Execution** generates multiple **Suitability_Results**, one for each evaluated **H3_Cell**.
-- Each **Suitability_Result** can be associated with multiple **XAI_Explainability** records detailing the individual contribution of the criteria.
+- **Usuario**
+Representa a los usuarios del sistema. Un usuario puede crear y gestionar múltiples proyectos de análisis de energía eólica y tiene un rol específico dentro de la plataforma.
+
+- **Proyecto**
+Corresponde a una evaluación de idoneidad específica de un parque eólico. Un proyecto agrupa la información general del análisis, el área de estudio y las configuraciones de criterios necesarias para su ejecución.
+
+- **Criterio**
+Define los factores utilizados para evaluar la idoneidad de un área, como la velocidad del viento, las restricciones ambientales o la proximidad a la infraestructura eléctrica. Los criterios se pueden reutilizar en diferentes proyectos.
+
+- **Configuración_del_Modelo**
+Entidad intermedia que relaciona un proyecto con sus criterios asociados, almacenando los **valores de comparación por pares** requeridos por el Proceso de Jerarquía Analítica (AHP) para derivar las ponderaciones de los criterios.
+
+- **Ejecución_del_Análisis**
+Representa la ejecución de un análisis multicriterio basado en AHP para un proyecto determinado. Almacena información como la fecha de ejecución, el método utilizado y la versión del algoritmo.
+
+- **Celda_H3**
+Representa la discretización espacial del territorio mediante celdas hexagonales basadas en el índice H3. Cada celda corresponde a la unidad geográfica mínima de análisis.
+
+- **Resultado_Idoneidad**
+Almacena los resultados del análisis para cada celda H3, incluyendo la puntuación general obtenida y la clasificación final de idoneidad (óptima, moderada o no idónea).
+
+- **Explicabilidad_XAI**
+Registra la contribución de cada criterio al resultado final de idoneidad, proporcionando una justificación técnica que facilita la trazabilidad y la comprensión del proceso de toma de decisiones.
+
+### Relaciones de Dominio
+
+- Un **Usuario** puede gestionar uno o más **Proyectos**.
+- Un **Proyecto** puede tener múltiples configuraciones de criterios mediante **Configuración_Modelo**.
+- Un **Proyecto** puede ejecutarse varias veces mediante diferentes instancias de **Ejecución_Análisis**.
+- Cada **Ejecución_de_Análisis** genera múltiples **Resultados_de_Idoneidad**, uno para cada **Celda_H3** evaluada.
+- Cada **Resultado_de_Idoneidad** puede asociarse con múltiples registros de **Explicabilidad_XAI** que detallan la contribución individual de los criterios.
 
 <img width="884" height="943" alt="Prototipoeolico-2026-02-09_18-49" src="https://github.com/user-attachments/assets/2e60a5aa-eaf4-4a7e-a130-00786ede66d1" />
 
