@@ -104,3 +104,160 @@ La propuesta de valor del sistema consiste en proporcionar una herramienta que:
 - Permite **analizar la influencia de cada criterio en los resultados** mediante técnicas de explicabilidad.
 
 Esto permite **reducir el tiempo y la complejidad de los análisis preliminares de localización para proyectos eólicos**, facilitando la toma de decisiones estratégicas.
+
+# Caso de Prueba CP-01
+**Historia de Usuario asociada:** HU-01 – Ejecutar pipeline completo de análisis
+
+## Descripción
+Verificar que el sistema ejecute correctamente todo el pipeline del análisis de idoneidad para parques eólicos en Colombia, desde la generación de la grilla hexagonal hasta la generación de los resultados finales y visualizaciones.
+
+---
+
+## Criterios de aceptación
+
+**Dado** que el sistema cuenta con los datos necesarios para el análisis.
+
+**Cuando** se ejecuta el comando:
+
+```bash
+python main.py
+```
+
+**Entonces** el sistema debe ejecutar correctamente todas las etapas del pipeline:
+
+1. Generar la grilla hexagonal de Colombia  
+2. Calcular las características espaciales de cada celda  
+3. Normalizar los criterios  
+4. Entrenar el modelo Random Forest  
+5. Calcular el puntaje de idoneidad (MCDA)  
+6. Generar el ranking de ubicaciones  
+7. Calcular explicaciones del modelo (SHAP)  
+8. Ejecutar análisis de sensibilidad  
+9. Generar mapas y archivos de salida  
+
+---
+
+## Evidencia de ejecución
+
+### Ejecución del pipeline
+
+<img width="1600" height="867" alt="image" src="https://github.com/user-attachments/assets/33eab360-d82d-4b68-8635-08e402919944" />
+<img width="1600" height="867" alt="image" src="https://github.com/user-attachments/assets/cf2f6b12-10f9-46a1-ad8f-e7fd4ca135f9" />
+<img width="1600" height="867" alt="image" src="https://github.com/user-attachments/assets/ee35ac7c-4131-46f7-99af-ea71fd0fb7aa" />
+<img width="1600" height="867" alt="image" src="https://github.com/user-attachments/assets/699260c9-7be7-4d1e-a7ed-85284f47eb6a" />
+
+
+En la consola se observa la ejecución secuencial de los pasos del pipeline:
+
+```text
+STEP 1 – Generating H3 hexagonal grid
+STEP 2 – Engineering spatial features
+STEP 3 – Normalising criteria to [0, 1]
+STEP 4 – Training Random Forest to derive criterion weights
+STEP 5 – Computing WLC suitability scores
+STEP 6 – Ranking candidate locations
+STEP 7 – Computing SHAP-like explanations
+STEP 8 – Sensitivity analysis
+STEP 9 – Generating visualisations and exporting results
+```
+
+---
+
+### Ranking de ubicaciones generadas
+
+El sistema genera un ranking de las mejores ubicaciones para instalar parques eólicos según el puntaje de idoneidad calculado.
+
+---
+
+### Archivos generados por el sistema
+
+El sistema genera automáticamente varios archivos de salida, por ejemplo:
+
+- `suitability_scores.csv`
+- `suitability_scores.geojson`
+- `map_interactive.html`
+- `map_static.png`
+- `summary_report.txt`
+- gráficos de análisis de sensibilidad y explicabilidad
+
+---
+
+## Resultado de la prueba
+
+La prueba fue **exitosa**, ya que el sistema ejecutó correctamente todas las etapas del pipeline y generó los resultados esperados.
+
+---
+
+## Conexión HU – CP – Resultado
+
+| Historia de Usuario | Caso de Prueba | Resultado |
+|---------------------|---------------|-----------|
+| HU-01 – Ejecutar pipeline completo | CP-01 – Ejecución del pipeline | Aprobado |
+
+# Caso de Prueba CP-02
+**Historia de Usuario asociada:** HU-14 – Calcular Pesos Normalizados
+
+## Descripción
+Verificar que el sistema entrene correctamente el modelo Random Forest y genere los pesos de importancia para cada criterio utilizado en el análisis multicriterio.
+
+---
+
+## Criterios de aceptación
+
+**Dado** que el sistema ya generó las características espaciales y las normalizó en una escala de 0 a 1.
+
+**Cuando** el pipeline ejecuta el paso:
+
+```text
+STEP 4 – Training Random Forest to derive criterion weights
+```
+
+**Entonces** el sistema debe:
+
+1. Entrenar un modelo Random Forest utilizando los criterios normalizados.  
+2. Calcular la importancia de cada criterio.  
+3. Generar los pesos que serán utilizados posteriormente en el modelo MCDA.
+
+---
+
+## Evidencia de ejecución
+
+Durante la ejecución del pipeline se observó en la consola el paso correspondiente al entrenamiento del modelo:
+
+```text
+STEP 4 – Training Random Forest to derive criterion weights
+```
+
+El modelo generó métricas de desempeño durante la validación cruzada:
+
+```text
+Cross-val F1 scores: mean=0.977 ± 0.004
+```
+
+Posteriormente el sistema calculó los pesos de importancia para cada criterio:
+
+```text
+protected_area_norm 0.7742
+dist_to_grid_norm   0.0863
+land_use_norm       0.0425
+wind_speed_norm     0.0328
+slope_norm          0.0325
+dist_to_roads_norm  0.0188
+conflict_risk_norm  0.0129
+```
+
+---
+
+## Resultado de la prueba
+
+La prueba fue **exitosa**, ya que el sistema entrenó correctamente el modelo Random Forest y generó los pesos de importancia para los criterios utilizados en el modelo MCDA.
+
+Estos pesos son utilizados posteriormente para calcular el puntaje de idoneidad de cada ubicación.
+
+---
+
+## Conexión HU – CP – Resultado
+
+| Historia de Usuario | Caso de Prueba | Resultado |
+|---------------------|---------------|-----------|
+| HU-14 – Calcular pesos normalizados | CP-02 – Generación de pesos con Random Forest | Aprobado |
