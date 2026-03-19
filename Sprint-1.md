@@ -106,7 +106,7 @@ La propuesta de valor del sistema consiste en proporcionar una herramienta que:
 Esto permite **reducir el tiempo y la complejidad de los análisis preliminares de localización para proyectos eólicos**, facilitando la toma de decisiones estratégicas.
 
 # Caso de Prueba CP-01
-**Historia de Usuario asociada:** HU-01 – Ejecutar pipeline completo de análisis
+**Historia de Usuario asociada:** HU-16 – Ejecutar pipeline completo de análisis
 
 ## Descripción
 Verificar que el sistema ejecute correctamente todo el pipeline del análisis de idoneidad para parques eólicos en Colombia, desde la generación de la grilla hexagonal hasta la generación de los resultados finales y visualizaciones.
@@ -192,7 +192,7 @@ La prueba fue **exitosa**, ya que el sistema ejecutó correctamente todas las et
 
 | Historia de Usuario | Caso de Prueba | Resultado |
 |---------------------|---------------|-----------|
-| HU-01 – Ejecutar pipeline completo | CP-01 – Ejecución del pipeline | Aprobado |
+| HU-16 – Ejecutar pipeline completo | CP-01 – Ejecución del pipeline | Aprobado |
 
 # Caso de Prueba CP-02
 **Historia de Usuario asociada:** HU-14 – Calcular Pesos Normalizados
