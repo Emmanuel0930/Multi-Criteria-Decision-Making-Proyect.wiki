@@ -154,9 +154,7 @@ STEP 3 – Normalising criteria to [0, 1]
 STEP 4 – Training Random Forest to derive criterion weights
 STEP 5 – Computing WLC suitability scores
 STEP 6 – Ranking candidate locations
-STEP 7 – Computing SHAP-like explanations
-STEP 8 – Sensitivity analysis
-STEP 9 – Generating visualisations and exporting results
+STEP 7 – Generating visualisations and exporting results
 ```
 
 ---
@@ -174,9 +172,8 @@ El sistema genera automáticamente varios archivos de salida, por ejemplo:
 - `suitability_scores.csv`
 - `suitability_scores.geojson`
 - `map_interactive.html`
-- `map_static.png`
+- `score_distribution.png`
 - `summary_report.txt`
-- gráficos de análisis de sensibilidad y explicabilidad
 
 ---
 
