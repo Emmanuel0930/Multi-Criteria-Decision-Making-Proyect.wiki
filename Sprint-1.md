@@ -130,10 +130,8 @@ python main.py
 3. Normalizar los criterios  
 4. Entrenar el modelo Random Forest  
 5. Calcular el puntaje de idoneidad (MCDA)  
-6. Generar el ranking de ubicaciones  
-7. Calcular explicaciones del modelo (SHAP)  
-8. Ejecutar análisis de sensibilidad  
-9. Generar mapas y archivos de salida  
+6. Generar el ranking de ubicaciones 
+7. Generar mapas y archivos de salida  
 
 ---
 
