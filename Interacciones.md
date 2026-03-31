@@ -32,3 +32,35 @@ En conclusión, el objetivo principal en esta etapa es construir un prototipo fu
 
 <img src="https://github.com/user-attachments/assets/6c42535a-facb-4f85-8c17-957d25a6f31f" width="500">
 
+# Reunion Nº2
+- Fecha: 04/03/2026
+- Hora: 1pm
+- Lugar / Medio: Reunion de meet
+- Participantes: Felipe Zapata, Juan Diego, Mateo Sepúlveda, Erick Guerrero, Andrés Toro, Fabian Buriticá
+- Objetivo de la reunión: Asentar las bases del proyecto y dar mayor guía a lo que se tenia pensado
+
+En esta reunion se volvieron a revisar todos los algoritmos que se tenían para realizar un análisis multi-criterio, con ayuda de Felipe y Juan Diego. Nos dieron una guía sobre como hacer un algoritmo innovador y que sea base para nuestro proyecto, además allí firmamos acuerdos de confidencialidad por ciertos temas de investigación. Después de la reunion, nuestro grupo se quedo planeando el algoritmo y decidimos hacer una combinación entre un algoritmo tradicional como el de combinación lineal ponderada (WLC) y usar un método de machine learning llamado random forest para calcular los pesos que le íbamos a poner a cada criterio del algoritmo.
+
+# Reunion Nº3
+- Fecha: 12/03/2026
+- Hora: 4pm
+- Lugar / Medio: Reunion de Teams
+- Participantes: Felipe Zapata, Juan Diego, Mateo Sepúlveda, Erick Guerrero, Andrés Toro, Fabian Buriticá, Emmanuel Alvarez 
+- Objetivo de la reunión: Mostrar la implementación del WLC y del mapa creado; escuchar el feedback
+
+Allí Felipe nos hizo la aclaración de que es muy interesante esta forma de usar machine learning para aprender de los datos, pero como es un proyecto de investigación tal vez no era el enfoque que necesitaban además, no era deseable que a ciertas características se les asignara un peso por medio del random forest; por tanto nos sugirió que de momento implementáramos el algoritmo AHP (analytic hierarchy process), además nos pidió aumentar el nivel de hexágonos a analizar
+
+# Reunion Nº4
+- Fecha: 19/03/2026
+- Hora: 4pm
+- Lugar / Medio: Reunion de Teams
+- Participantes: Felipe Zapata, Juan Diego, Mateo Sepúlveda, Erick Guerrero, Andrés Toro, Fabian Buriticá, Emmanuel Alvarez 
+- Objetivo de la reunión: Mostrar la implementación del algoritmo AHP y características visuales del sistema; escuchar el feedback
+
+En este momento Felipe nos propone 2 caminos para el sprint 1, el primero: irnos por un lado mas backend e innovar en el algoritmo de análisis multicriterio o el segundo: mejorar el output y la visualización del programa, sugiriéndonos poner en una segunda capa un mapa; para poder saber en que lugar estoy ubicado del mapa además de agregar un distintivo a cada hexágono, no solo por su id sino tambien por su divipola que es el id propio que tiene Colombia para estos hexágonos dependiendo del municipio al que pertenezcan. Nosotros en conversaciones posteriores decidimos elegir este segundo camino y agregarle un reto mas y es aumentar la resolución H3 a 7; por tanto nuestro proyecto pasaría de calcular 30.000 hexágonos a mas de 200.000 hexágonos lo cual es un incremento en el costo computacional del sistema
+
+
+
+
+
+
