@@ -193,7 +193,7 @@ Flujo completo | Integración | Validar ejecución general
 </div></div>
 <hr data-start="4376" data-end="4379">
 <h1 data-section-id="1u30sm3" data-start="4381" data-end="4411"> Sección 5. Desarrollo MVP </h1>
-<h2 data-section-id="dys65s" data-start="4413" data-end="4440">✔ Cumplimiento funcional</h2>
+<h2 data-section-id="dys65s" data-start="4413" data-end="4440"> Cumplimiento funcional</h2>
 <p data-start="4442" data-end="4510">Durante el Sprint 2 se implementaron las siguientes funcionalidades:</p>
 <ul data-start="4512" data-end="4732">
 <li data-section-id="1i0697o" data-start="4512" data-end="4554">
