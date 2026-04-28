@@ -1,7 +1,7 @@
 <html>
 <body>
 <!--StartFragment--><h1 data-section-id="1mikd4b" data-start="331" data-end="362"> Caso de Negocio – Sprint 2</h1>
-<h2 data-section-id="1j9hbuh" data-start="364" data-end="378">4. Finanzas</h2>
+<h2 data-section-id="1j9hbuh" data-start="364" data-end="378">Sección 1. Finanzas</h2>
 <h3 data-section-id="1dvo4mu" data-start="380" data-end="412"> Presupuesto Pre-Operación</h3>
 <p data-start="414" data-end="599">El proyecto se desarrolla en un entorno académico utilizando Python. Los valores presentados corresponden a una estimación del esfuerzo técnico y recursos necesarios para el desarrollo.</p>
 <div class="TyagGW_tableContainer"><div tabindex="-1" class="group TyagGW_tableWrapper flex flex-col-reverse w-fit">
@@ -39,7 +39,7 @@ Mantenimiento | 0 COP
 
 <html>
 <body>
-<!--StartFragment--><h2 data-section-id="1xdpl1k" data-start="1647" data-end="1660">Riesgos</h2>
+<!--StartFragment--><h2 data-section-id="1xdpl1k" data-start="1647" data-end="1660">Sección 2. Riesgos</h2>
 <h3 data-section-id="1c6r2h1" data-start="1662" data-end="1690"> Inventario de Riesgos</h3>
 <div class="TyagGW_tableContainer"><div tabindex="-1" class="group TyagGW_tableWrapper flex flex-col-reverse w-fit">
 
@@ -114,8 +114,8 @@ R5 | Seguimiento mediante reuniones periódicas
 
 <html>
 <body>
-<!--StartFragment--><h1 data-section-id="jr1cbw" data-start="3155" data-end="3194"> Protocolo de Pruebas de Usabilidad</h1>
-<p data-start="3196" data-end="3269">Las pruebas serán realizadas internamente por los integrantes del equipo.</p>
+<!--StartFragment--><h1 data-section-id="jr1cbw" data-start="3155" data-end="3194"> Sección 3. Protocolo de Pruebas de Usabilidad</h1>
+
 <hr data-start="3271" data-end="3274">
 <h3 data-section-id="qty9p2" data-start="3276" data-end="3286">Tareas</h3>
 <div class="TyagGW_tableContainer"><div tabindex="-1" class="group TyagGW_tableWrapper flex flex-col-reverse w-fit">
@@ -173,7 +173,7 @@ Pregunta | Métrica
 
 <html>
 <body>
-<!--StartFragment--><h1 data-section-id="171v0i9" data-start="3930" data-end="3966"> Pruebas Automáticas de Software</h1>
+<!--StartFragment--><h1 data-section-id="171v0i9" data-start="3930" data-end="3966"> Sección 4. Pruebas Automáticas de Software</h1>
 <div class="TyagGW_tableContainer"><div tabindex="-1" class="group TyagGW_tableWrapper flex flex-col-reverse w-fit">
 
 Funcionalidad | Tipo de Prueba | Justificación
@@ -192,7 +192,7 @@ Flujo completo | Integración | Validar ejecución general
 
 </div></div>
 <hr data-start="4376" data-end="4379">
-<h1 data-section-id="1u30sm3" data-start="4381" data-end="4411"> Desarrollo MVP – Sprint 2</h1>
+<h1 data-section-id="1u30sm3" data-start="4381" data-end="4411"> Sección 5. Desarrollo MVP </h1>
 <h2 data-section-id="dys65s" data-start="4413" data-end="4440">✔ Cumplimiento funcional</h2>
 <p data-start="4442" data-end="4510">Durante el Sprint 2 se implementaron las siguientes funcionalidades:</p>
 <ul data-start="4512" data-end="4732">
@@ -233,7 +233,7 @@ Organización modular del código en Python
 </li>
 </ul>
 <hr data-start="5018" data-end="5021">
-<h1 data-section-id="1w4y4l0" data-start="5023" data-end="5038"> Evidencias</h1>
+<h1 data-section-id="1w4y4l0" data-start="5023" data-end="5038"> Sección 6. Evidencias</h1>
 
 
 
