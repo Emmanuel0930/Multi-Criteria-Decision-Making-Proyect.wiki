@@ -27,9 +27,9 @@ TOTAL |   |   |   | 3.875.000 COP
 
 Rubro | Valor mensual
 -- | --
-Infraestructura | 0 COP
-Hosting | 0 COP
-Mantenimiento | 0 COP
+Infraestructura | 50.000 COP
+Hosting | 30.000 COP
+Mantenimiento | 100.000 COP
 
 </div></div><!--EndFragment-->
 </body>
