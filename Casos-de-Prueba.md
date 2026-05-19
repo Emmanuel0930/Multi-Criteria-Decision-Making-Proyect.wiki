@@ -689,7 +689,7 @@ Además, se verificó la integración entre pesos multicriterio, criterios norma
 
 ---
 
-# Caso de Prueba CP-10
+# Caso de Prueba CP-11
 **Historia de Usuario asociada:** HU-17 – Configuración de comparaciones BWM
 
 ## Descripción
