@@ -781,3 +781,92 @@ La prueba fue **parcialmente satisfactoria**, ya que el sistema logró aceptar c
 No obstante, todavía existen funcionalidades pendientes relacionadas con validación avanzada de entradas, documentación del formato esperado y manejo descriptivo de errores.
 
 ---
+
+# Caso de Prueba CP-11
+**Historia de Usuario asociada:** HU-18 – Calcular Puntaje por Celda
+
+## Descripción
+Se verificó que el sistema calculara correctamente un puntaje de idoneidad para cada celda H3 del territorio analizado, utilizando los criterios multicriterio y los pesos definidos por el modelo seleccionado.
+
+---
+
+## Criterios de aceptación
+
+**Dado** que el sistema cuenta con criterios espaciales normalizados y pesos multicriterio definidos.
+
+**Cuando** se ejecuta el análisis multicriterio sobre las celdas H3.
+
+**Entonces** el sistema debe:
+
+1. Generar un puntaje numérico para cada celda.
+2. Calcular el score utilizando los pesos definidos por el modelo.
+3. Asociar correctamente los criterios espaciales a cada hexágono.
+4. Exportar los resultados generados.
+
+---
+
+## Evidencia de ejecución
+
+### Estado de implementación de la HU
+
+
+Durante la revisión de la HU se observó que:
+
+- El sistema genera un puntaje numérico para las celdas H3.
+- Algunas funcionalidades relacionadas con almacenamiento y persistencia todavía permanecen pendientes.
+- Varias tareas de integración aún no se encuentran completamente finalizadas.
+
+---
+
+### Cálculo de puntuaciones multicriterio
+
+Durante la ejecución del pipeline se observaron resultados como:
+
+```text
+TOP WIND FARM CANDIDATE LOCATIONS
+```
+
+y generación de archivos:
+
+```text
+suitability_scores.csv
+suitability_scores.geojson
+```
+
+Esto evidencia que el sistema calcula y almacena puntuaciones territoriales para cada hexágono analizado.
+
+---
+
+### Visualización de scores por celda
+
+<img width="1901" height="905" alt="Captura de pantalla 2026-05-19 155607" src="https://github.com/user-attachments/assets/cc3cf7b1-92dd-4bb9-accd-e7eac7eb34d9" />
+
+
+En el mapa interactivo se visualizaron:
+
+- Hexágonos H3.
+- Puntajes de idoneidad.
+- Variables asociadas a cada celda.
+- Ranking territorial multicriterio.
+
+---
+
+## Observaciones, bugs e incidencias identificadas
+
+Durante las pruebas no se presentaron errores críticos relacionados con el cálculo de puntuaciones por celda. Sin embargo, se identificaron algunos aspectos que pueden mejorarse en futuras iteraciones:
+
+- La persistencia permanente de resultados en base de datos todavía no se encuentra completamente implementada.
+- Algunas tareas relacionadas con asociación dinámica de criterios continúan pendientes.
+- El cálculo de scores depende actualmente de configuraciones definidas manualmente en el pipeline.
+- El rendimiento puede verse afectado cuando se utilizan resoluciones H3 extremadamente altas debido al volumen de hexágonos procesados.
+- La visualización simultánea de grandes cantidades de celdas puede incrementar el tiempo de carga del mapa interactivo.
+
+---
+
+## Resultado de la prueba
+
+La prueba fue **parcialmente satisfactoria**, ya que el sistema logró calcular correctamente puntuaciones de idoneidad para las celdas H3 analizadas y generar resultados territoriales multicriterio.
+
+No obstante, todavía existen funcionalidades pendientes relacionadas con persistencia completa de resultados, integración dinámica de criterios y optimización de rendimiento para escenarios masivos.
+
+---
