@@ -782,7 +782,7 @@ No obstante, todavía existen funcionalidades pendientes relacionadas con valida
 
 ---
 
-# Caso de Prueba CP-11
+# Caso de Prueba CP-12
 **Historia de Usuario asociada:** HU-18 – Calcular Puntaje por Celda
 
 ## Descripción
@@ -868,5 +868,658 @@ Durante las pruebas no se presentaron errores críticos relacionados con el cál
 La prueba fue **parcialmente satisfactoria**, ya que el sistema logró calcular correctamente puntuaciones de idoneidad para las celdas H3 analizadas y generar resultados territoriales multicriterio.
 
 No obstante, todavía existen funcionalidades pendientes relacionadas con persistencia completa de resultados, integración dinámica de criterios y optimización de rendimiento para escenarios masivos.
+
+---
+
+# Caso de Prueba CP-13
+**Historia de Usuario asociada:** HU-19 – Clasificar Zonas
+
+## Descripción
+Se verificó que el sistema clasificara las celdas H3 en diferentes niveles de idoneidad territorial a partir de los puntajes generados por el análisis multicriterio, facilitando la interpretación visual de los resultados.
+
+---
+
+## Criterios de aceptación
+
+**Dado** que el sistema ya calculó los puntajes de idoneidad para las celdas H3.
+
+**Cuando** se ejecuta el pipeline multicriterio.
+
+**Entonces** el sistema debe:
+
+1. Clasificar cada celda según su nivel de idoneidad.
+2. Asociar las clasificaciones a rangos definidos de puntuación.
+3. Guardar la clasificación junto a los resultados generados.
+4. Permitir interpretar visualmente las zonas más y menos aptas.
+
+---
+
+## Evidencia de ejecución
+
+### Visualización de zonas clasificadas
+
+<img width="1919" height="911" alt="Captura de pantalla 2026-05-19 193142" src="https://github.com/user-attachments/assets/8bd6cee2-7380-4846-95cb-10557466db82" />
+
+
+Durante la ejecución del sistema se observaron:
+
+- Hexágonos H3 coloreados según su nivel de idoneidad.
+- Diferencias visuales entre zonas más y menos aptas.
+- Escala territorial de puntuaciones multicriterio.
+
+---
+
+### Generación de ranking territorial
+
+En consola se generaron resultados como:
+
+```text
+TOP WIND FARM CANDIDATE LOCATIONS
+```
+
+incluyendo:
+
+```text
+suitability_score
+```
+
+Esto permitió clasificar territorialmente las zonas según su puntuación multicriterio.
+
+---
+
+### Archivos exportados
+
+El sistema generó archivos como:
+
+```text
+suitability_scores.csv
+suitability_scores.geojson
+map_interactive.html
+```
+
+Los resultados contienen tanto la puntuación como la información espacial asociada a cada hexágono.
+
+---
+
+## Observaciones, bugs e incidencias identificadas
+
+Durante las pruebas no se presentaron errores críticos relacionados con la clasificación territorial de las zonas. Sin embargo, se identificaron algunos aspectos que pueden mejorarse en futuras iteraciones:
+
+- Las categorías de clasificación actualmente dependen de rangos definidos manualmente en el sistema.
+- No existe todavía una interfaz dinámica para modificar rangos de clasificación desde la UI.
+- La persistencia completa de categorías en base de datos aún no se encuentra implementada.
+- En resoluciones H3 muy altas, la visualización de grandes cantidades de celdas puede afectar el rendimiento del mapa interactivo.
+- Algunas clasificaciones pueden variar significativamente dependiendo del algoritmo multicriterio seleccionado (AHP, WLC o BWM + PROMETHEE II).
+
+---
+
+## Resultado de la prueba
+
+La prueba fue **parcialmente satisfactoria**, ya que el sistema logró clasificar correctamente las celdas H3 según su nivel de idoneidad territorial y generar resultados interpretables visualmente.
+
+No obstante, todavía existen oportunidades de mejora relacionadas con parametrización dinámica de rangos, persistencia avanzada y optimización de visualización para escenarios masivos.
+
+---
+
+# Caso de Prueba CP-14
+**Historia de Usuario asociada:** HU-20 – Visualizar Resultados en Mapa
+
+## Descripción
+Se verificó que el sistema permitiera visualizar los resultados multicriterio sobre un mapa interactivo, utilizando hexágonos H3 coloreados según el nivel de idoneidad territorial para facilitar el análisis espacial de las zonas evaluadas.
+
+---
+
+## Criterios de aceptación
+
+**Dado** que el sistema ya calculó los puntajes multicriterio para las celdas H3.
+
+**Cuando** se visualizan los resultados en el mapa interactivo.
+
+**Entonces** el sistema debe:
+
+1. Pintar las celdas según su clasificación o nivel de idoneidad.
+2. Mostrar una leyenda de colores para interpretar los resultados.
+3. Permitir consultar información asociada a una celda seleccionada.
+4. Facilitar el análisis espacial de las zonas evaluadas.
+
+---
+
+## Evidencia de ejecución
+
+### Estado de implementación de la HU
+
+Durante la revisión de la HU se observó que:
+
+- Las celdas se renderizan correctamente utilizando colores.
+- El sistema muestra una leyenda visual de puntuaciones.
+- Algunas funcionalidades relacionadas con interacción avanzada todavía permanecen pendientes.
+
+---
+
+### Visualización de resultados sobre mapa H3
+
+<img width="1602" height="874" alt="image" src="https://github.com/user-attachments/assets/9bbc013a-accd-436e-8978-18e326d8c085" />
+
+Durante la ejecución del sistema se observó:
+
+- Hexágonos H3 coloreados según nivel de idoneidad.
+- Escala visual de puntuación territorial.
+- Panel lateral con información multicriterio.
+- Visualización espacial interactiva de resultados.
+
+---
+
+### Leyenda visual de clasificación
+
+El sistema muestra una leyenda visual de colores para interpretar las puntuaciones de idoneidad:
+
+```text
+PUNTUACIÓN DE IDONEIDAD
+0 ------------------ 10
+```
+
+Esto facilita identificar visualmente zonas más y menos aptas dentro del territorio analizado.
+
+---
+
+## Observaciones, bugs e incidencias identificadas
+
+Durante las pruebas no se presentaron errores críticos relacionados con la visualización geoespacial de resultados ni con la interacción sobre las celdas H3. Sin embargo, se identificaron algunos aspectos que pueden mejorarse en futuras iteraciones:
+
+- El rendimiento del mapa puede disminuir cuando se renderizan cientos de miles de hexágonos simultáneamente.
+- Algunas funcionalidades avanzadas de filtrado y exploración espacial aún permanecen pendientes.
+- La visualización depende significativamente del rendimiento gráfico y memoria disponible en el navegador.
+- El tamaño del mapa interactivo puede crecer considerablemente en resoluciones H3 altas.
+- La carga inicial del mapa puede tardar más tiempo cuando se generan archivos HTML de gran tamaño.
+
+---
+
+## Resultado de la prueba
+
+La prueba fue **satisfactoria**, ya que el sistema logró visualizar correctamente los resultados multicriterio sobre el mapa interactivo utilizando hexágonos H3 coloreados, leyendas visuales y paneles de información por celda.
+
+Además, se verificó que al seleccionar una celda el sistema muestra correctamente su puntaje de idoneidad y variables asociadas, facilitando el análisis espacial del territorio evaluado.
+
+# Caso de Prueba CP-15
+**Historia de Usuario asociada:** HU-21 – Ver explicación por celda (XAI)
+
+## Descripción
+Se verificó que el sistema permitiera consultar la explicación de una celda H3 específica, mostrando la contribución de los criterios multicriterio utilizados para calcular la puntuación de idoneidad territorial.
+
+---
+
+## Criterios de aceptación
+
+**Dado** que el sistema ya calculó las puntuaciones multicriterio para las celdas H3.
+
+**Cuando** el usuario selecciona una celda en el mapa interactivo.
+
+**Entonces** el sistema debe:
+
+1. Mostrar la puntuación total de la celda.
+2. Mostrar los criterios asociados a la evaluación territorial.
+3. Permitir interpretar cómo se obtuvo el resultado multicriterio.
+4. Relacionar los valores mostrados con los pesos definidos por el modelo AHP.
+
+---
+
+## Evidencia de ejecución
+
+### Visualización de explicación por celda
+
+<img width="327" height="821" alt="image" src="https://github.com/user-attachments/assets/a5c6ba18-d4d2-445a-bdb2-1cf71aba6fd9" />
+
+Durante la interacción con el mapa se observó:
+
+- Visualización del puntaje total de la celda.
+- Variables territoriales asociadas al hexágono seleccionado.
+- Información multicriterio utilizada durante el análisis.
+- Relación entre criterios espaciales y puntuación obtenida.
+
+---
+
+### Información mostrada por celda
+
+Al seleccionar un hexágono H3, el sistema muestra información como:
+
+```text
+PUNTUACIÓN
+3.2
+
+VIENTO
+5.2 m/s
+
+PENDIENTE
+16.1 deg
+
+DIST. RED
+33 km
+```
+
+Esto permite interpretar parcialmente cómo se obtuvo el resultado territorial para la celda seleccionada.
+
+---
+
+### Relación con pesos multicriterio
+
+El sistema utiliza los pesos definidos mediante AHP para calcular la puntuación final de cada celda.
+
+Durante la ejecución del pipeline se verificó:
+
+```text
+REPORTE AHP
+```
+
+y generación de pesos multicriterio asociados a los criterios espaciales utilizados en el cálculo.
+
+---
+
+## Observaciones, bugs e incidencias identificadas
+
+Durante las pruebas no se presentaron errores críticos relacionados con la visualización de información por celda. Sin embargo, se identificaron algunos aspectos que pueden mejorarse en futuras iteraciones:
+
+- La explicación XAI actualmente muestra principalmente variables y resultados finales, pero no desglosa explícitamente la contribución matemática individual de cada criterio sobre el score final.
+- Algunas relaciones entre pesos AHP y puntuación territorial todavía requieren interpretación manual por parte del usuario.
+- El sistema aún puede mejorar la visualización gráfica de contribuciones individuales mediante diagramas o barras explicativas.
+- No existe todavía una interfaz avanzada dedicada exclusivamente a interpretabilidad y explicabilidad del modelo multicriterio.
+- La explicación depende de la información cargada en el panel lateral del mapa interactivo.
+
+---
+
+## Resultado de la prueba
+
+La prueba fue **parcialmente satisfactoria**, ya que el sistema logró mostrar correctamente la puntuación total y variables asociadas a cada celda H3 seleccionada dentro del mapa interactivo.
+
+No obstante, todavía existen oportunidades de mejora relacionadas con explicabilidad avanzada, desglose explícito de contribuciones individuales y visualización detallada de pesos multicriterio sobre el resultado final.
+
+---
+
+# Caso de Prueba CP-16
+**Historia de Usuario asociada:** HU-22 – Guardar ejecución del análisis
+
+## Descripción
+Se verificó que el sistema almacenara las ejecuciones del análisis multicriterio junto con información asociada como fecha, configuración y parámetros utilizados, permitiendo reutilizar resultados previamente calculados cuando el input no cambia.
+
+---
+
+## Criterios de aceptación
+
+**Dado** que el sistema ejecuta análisis multicriterio sobre hexágonos H3.
+
+**Cuando** se ejecuta nuevamente el análisis utilizando los mismos parámetros.
+
+**Entonces** el sistema debe:
+
+1. Guardar información de la ejecución realizada.
+2. Almacenar parámetros y configuraciones utilizadas.
+3. Registrar fecha y hora de ejecución.
+4. Permitir reutilizar resultados previamente generados sin recalcular completamente el modelo.
+
+---
+
+## Evidencia de ejecución
+
+### Uso de sistema de caché
+
+Durante la ejecución del pipeline se observó:
+
+```text
+[Cache] 'bwm_promethee': caché válida cargada
+```
+
+y:
+
+```text
+guardado 2026-05-18T22:31:57Z
+```
+
+Esto demuestra que el sistema reutiliza resultados previamente calculados cuando los parámetros de entrada no cambian.
+
+---
+
+### Reutilización de resultados
+
+En ejecuciones posteriores el sistema evitó recalcular completamente el modelo y reutilizó archivos almacenados previamente:
+
+```text
+bwm_promethee.json
+```
+
+Esto permitió reducir tiempos de ejecución y evitar procesamiento redundante.
+
+---
+
+### Parámetros y configuración utilizados
+
+Durante la ejecución del pipeline se almacenaron configuraciones asociadas al análisis, incluyendo:
+
+- Algoritmo seleccionado.
+- Resolución H3.
+- Pesos multicriterio.
+- Configuración del modelo.
+- Resultados territoriales generados.
+
+---
+
+## Observaciones, bugs e incidencias identificadas
+
+Durante las pruebas no se presentaron errores críticos relacionados con el almacenamiento y reutilización de ejecuciones. Sin embargo, se identificaron algunos aspectos que pueden mejorarse en futuras iteraciones:
+
+- El sistema actualmente utiliza principalmente archivos de caché y no una base de datos persistente para historial completo de ejecuciones.
+- Algunas configuraciones todavía dependen de archivos JSON generados manualmente durante el pipeline.
+- No existe todavía una interfaz visual dedicada para consultar ejecuciones históricas.
+- El control de cambios entre parámetros puede mejorar para detectar diferencias más complejas entre ejecuciones.
+- El almacenamiento de archivos grandes puede incrementar el uso de espacio en disco cuando se manejan resoluciones H3 altas.
+
+---
+
+## Resultado de la prueba
+
+La prueba fue **satisfactoria**, ya que el sistema logró almacenar ejecuciones previas del análisis multicriterio y reutilizar resultados cuando los parámetros utilizados permanecían sin cambios.
+
+Además, se verificó el uso de archivos de caché y registro temporal de ejecuciones para evitar recalcular innecesariamente el modelo. No obstante, se identificaron oportunidades de mejora relacionadas con persistencia avanzada, historial de ejecuciones y administración dinámica de resultados almacenados.
+
+---
+
+# Caso de Prueba CP-17
+**Historia de Usuario asociada:** HU-23 – Cálculo del flujo neto y ranking final
+
+## Descripción
+Se verificó que el sistema calculara correctamente los flujos PROMETHEE II (φ⁺, φ⁻ y φ neto) para cada hexágono H3 analizado, permitiendo generar un ranking territorial de las zonas más aptas para instalación de parques eólicos.
+
+---
+
+## Criterios de aceptación
+
+**Dado** que el sistema ejecuta el modelo multicriterio BWM + PROMETHEE II.
+
+**Cuando** se procesa el análisis sobre las alternativas territoriales.
+
+**Entonces** el sistema debe:
+
+1. Calcular el flujo positivo (φ⁺) para cada alternativa.
+2. Calcular el flujo negativo (φ⁻) para cada alternativa.
+3. Calcular el flujo neto φ = φ⁺ − φ⁻.
+4. Guardar el score final en la columna definida por `score_column`.
+5. Retornar el DataFrame con las columnas originales y la puntuación multicriterio final.
+
+---
+
+## Evidencia de ejecución
+
+### Ejecución del modelo BWM + PROMETHEE II
+
+<img width="738" height="239" alt="Captura de pantalla 2026-05-19 013559" src="https://github.com/user-attachments/assets/be264d69-d9df-4a9f-90e8-95b62e6f98d0" />
+
+
+Durante la ejecución del pipeline se observó:
+
+```text
+✓ Seleccionado: BWM + PROMETHEE II
+```
+
+y:
+
+```text
+Algoritmo seleccionado: BWM
+```
+
+Esto evidencia que el sistema ejecuta el modelo multicriterio PROMETHEE II sobre los hexágonos H3.
+
+---
+
+### Cálculo de flujos PROMETHEE II
+
+En el código del sistema se implementa el cálculo de los flujos positivos y negativos mediante operaciones vectorizadas:
+
+```python
+phi_plus[start:end] += w[ci] * P.sum(axis=1)
+phi_minus           += w[ci] * P.sum(axis=0)
+```
+
+Posteriormente se calcula el flujo neto:
+
+```python
+phi = phi_plus - phi_minus
+```
+
+Esto permite generar el ranking final de alternativas territoriales.
+
+---
+
+### Generación de ranking territorial
+
+Durante la ejecución se generaron resultados como:
+
+```text
+TOP WIND FARM CANDIDATE LOCATIONS
+```
+
+y archivos:
+
+```text
+suitability_scores.csv
+suitability_scores.geojson
+```
+
+Los resultados contienen información territorial y puntuaciones multicriterio asociadas a cada celda H3.
+
+---
+
+## Observaciones, bugs e incidencias identificadas
+
+Durante las pruebas no se presentaron errores críticos relacionados con el cálculo de flujos PROMETHEE II ni con la generación del ranking final. Sin embargo, se identificaron algunos aspectos que pueden mejorarse en futuras iteraciones:
+
+- El procesamiento PROMETHEE II puede incrementar significativamente el tiempo de ejecución cuando se utilizan resoluciones H3 extremadamente altas.
+- El cálculo de flujos depende intensivamente de operaciones NumPy en memoria, lo cual puede afectar equipos con recursos limitados.
+- Actualmente no existe una visualización explícita de φ⁺ y φ⁻ dentro de la interfaz gráfica.
+- Algunas configuraciones avanzadas de PROMETHEE II todavía requieren modificación manual desde código.
+- Los archivos generados pueden alcanzar tamaños elevados cuando se procesan cientos de miles de hexágonos simultáneamente.
+
+---
+
+## Resultado de la prueba
+
+La prueba fue **satisfactoria**, ya que el sistema logró calcular correctamente los flujos positivos, negativos y el flujo neto PROMETHEE II para las alternativas territoriales analizadas.
+
+Además, se verificó la generación del ranking multicriterio final y el almacenamiento de resultados asociados a cada celda H3. No obstante, se identificaron oportunidades de mejora relacionadas con visualización avanzada, optimización de memoria y parametrización dinámica del modelo.
+
+---
+
+# Caso de Prueba CP-18
+**Historia de Usuario asociada:** HU-24 – Pipeline unificado BWM + PROMETHEE
+
+## Descripción
+Se verificó que el sistema ejecutara de manera unificada el proceso multicriterio BWM + PROMETHEE II mediante una única llamada de ejecución, permitiendo reemplazar el pipeline tradicional AHP + WLC sin modificar la interfaz general del sistema.
+
+---
+
+## Criterios de aceptación
+
+**Dado** que el sistema cuenta con un DataFrame normalizado y criterios multicriterio definidos.
+
+**Cuando** se ejecuta el pipeline BWM + PROMETHEE II.
+
+**Entonces** el sistema debe:
+
+1. Aceptar el mismo tipo de entrada utilizado por el pipeline AHP.
+2. Ejecutar automáticamente BWM y PROMETHEE II en secuencia.
+3. Validar la existencia de criterios antes de iniciar el cálculo.
+4. Retornar un DataFrame con exactamente una nueva columna correspondiente al score multicriterio.
+
+---
+
+## Evidencia de ejecución
+
+### Ejecución unificada del pipeline BWM + PROMETHEE II
+
+Durante la ejecución del sistema se observó:
+
+```text
+✓ Seleccionado: BWM + PROMETHEE II
+```
+
+y posteriormente:
+
+```text
+PIPELINE COMPLETO [BWM]
+```
+
+Esto evidencia que el sistema ejecuta automáticamente el pipeline multicriterio completo utilizando una sola selección de algoritmo.
+
+---
+
+### Integración secuencial BWM + PROMETHEE II
+
+El sistema ejecuta automáticamente:
+
+1. Cálculo de pesos BWM.
+2. Cálculo de preferencias PROMETHEE II.
+3. Generación del ranking territorial.
+4. Exportación de resultados multicriterio.
+
+Todo el flujo se realiza sin intervención manual adicional del usuario.
+
+---
+
+### Validación de criterios
+
+Durante la ejecución se verificó que el sistema utiliza los criterios normalizados presentes en el DataFrame para construir el análisis multicriterio.
+
+Además, el pipeline depende de columnas previamente definidas dentro del conjunto de datos espacial normalizado.
+
+---
+
+### Resultados generados
+
+El sistema generó archivos como:
+
+```text
+bwm_promethee.json
+suitability_scores.csv
+suitability_scores.geojson
+map_interactive.html
+```
+
+Esto demuestra que el pipeline retorna resultados territoriales completos asociados a cada hexágono H3.
+
+---
+
+## Observaciones, bugs e incidencias identificadas
+
+Durante las pruebas no se presentaron errores críticos relacionados con la ejecución unificada del pipeline BWM + PROMETHEE II. Sin embargo, se identificaron algunos aspectos que pueden mejorarse en futuras iteraciones:
+
+- La validación explícita mediante `ValueError` para criterios inexistentes todavía puede fortalecerse con mensajes más descriptivos.
+- Algunas configuraciones internas del pipeline continúan dependiendo de parámetros definidos manualmente en código.
+- El sistema aún puede mejorar la modularidad de configuración entre BWM y PROMETHEE II.
+- El procesamiento masivo puede incrementar significativamente el tiempo de ejecución y tamaño de archivos generados.
+- Actualmente no existe una interfaz visual dedicada para configurar dinámicamente parámetros avanzados del pipeline BWM + PROMETHEE II.
+
+---
+
+## Resultado de la prueba
+
+La prueba fue **satisfactoria**, ya que el sistema logró ejecutar correctamente el pipeline unificado BWM + PROMETHEE II utilizando una única selección de algoritmo y generando resultados multicriterio territoriales completos.
+
+Además, se verificó la integración automática entre cálculo de pesos, evaluación PROMETHEE II y generación de rankings espaciales. No obstante, se identificaron oportunidades de mejora relacionadas con validación avanzada, parametrización dinámica y modularidad interna del pipeline.
+
+---
+
+# Caso de Prueba CP-19
+**Historia de Usuario asociada:** HU-25 – Cálculo de pesos con Best Worst Method
+
+## Descripción
+Se verificó que el sistema resolviera automáticamente el modelo de optimización BWM (Best Worst Method) para calcular pesos multicriterio normalizados, evitando cálculos manuales y garantizando consistencia numérica en los resultados.
+
+---
+
+## Criterios de aceptación
+
+**Dado** que el sistema cuenta con criterios definidos y comparaciones BWM configuradas.
+
+**Cuando** se ejecuta el cálculo de pesos mediante BWM.
+
+**Entonces** el sistema debe:
+
+1. Generar pesos normalizados cuya suma sea igual a 1.
+2. Resolver automáticamente el modelo de optimización utilizando el solver HiGHS.
+3. Normalizar los pesos después de la optimización.
+4. Asignar el peso más alto al criterio identificado como “mejor”.
+5. Manejar errores del solver mediante excepciones apropiadas.
+
+---
+
+## Evidencia de ejecución
+
+### Ejecución del modelo BWM
+
+Durante la ejecución del pipeline se observó:
+
+```text
+✓ Seleccionado: BWM + PROMETHEE II
+```
+
+y posteriormente:
+
+```text
+Algoritmo seleccionado: BWM
+```
+
+Esto evidencia que el sistema ejecuta automáticamente el cálculo de pesos utilizando Best Worst Method.
+
+---
+
+### Cálculo y normalización de pesos
+
+Durante el procesamiento se verificó que:
+
+- Los pesos multicriterio son utilizados posteriormente por PROMETHEE II.
+- Los pesos calculados son normalizados antes de generar el ranking territorial.
+- El criterio definido como “mejor” recibe mayor importancia relativa dentro del modelo.
+
+---
+
+### Integración con el pipeline multicriterio
+
+El cálculo BWM se integró correctamente con:
+
+- PROMETHEE II.
+- Generación de ranking territorial.
+- Exportación de resultados.
+- Visualización espacial sobre hexágonos H3.
+
+---
+
+### Resultados generados
+
+El sistema generó archivos como:
+
+```text
+bwm_promethee.json
+suitability_scores.csv
+summary_report.txt
+```
+
+Esto demuestra que los pesos calculados fueron utilizados correctamente durante el análisis multicriterio.
+
+---
+
+## Observaciones, bugs e incidencias identificadas
+
+Durante las pruebas no se presentaron errores críticos relacionados con el cálculo automático de pesos mediante BWM. Sin embargo, se identificaron algunos aspectos que pueden mejorarse en futuras iteraciones:
+
+- El estado interno retornado por el solver HiGHS todavía no se visualiza explícitamente dentro de la interfaz del sistema.
+- La validación automática de tolerancia numérica aún puede fortalecerse mediante pruebas unitarias adicionales.
+- Algunas configuraciones del modelo BWM permanecen definidas manualmente en código.
+- El sistema todavía puede mejorar los mensajes descriptivos cuando ocurre una falla del solver.
+- Actualmente no existe una visualización gráfica detallada de distribución de pesos multicriterio.
+
+---
+
+## Resultado de la prueba
+
+La prueba fue **satisfactoria**, ya que el sistema logró calcular automáticamente pesos multicriterio utilizando Best Worst Method e integrarlos correctamente dentro del pipeline territorial multicriterio.
+
+Además, se verificó la normalización de pesos y la asignación de mayor importancia relativa al criterio identificado como “mejor”. No obstante, se identificaron oportunidades de mejora relacionadas con visualización del solver, validaciones numéricas avanzadas y manejo detallado de errores.
 
 ---
