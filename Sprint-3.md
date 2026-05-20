@@ -258,6 +258,76 @@ Las zonas catalogadas como áreas protegidas son automáticamente descartadas de
 
 # 4. Despliegue de la Aplicación
 
+## 4.1 Objetivo del Despliegue
+
+El despliegue de la aplicación tuvo como propósito poner en funcionamiento el sistema en un entorno accesible para los usuarios, permitiendo la ejecución del análisis multicriterio, la visualización geoespacial de resultados y la consulta interactiva de información territorial.
+
+La solución fue preparada para operar como una aplicación web con arquitectura cliente-servidor, en la que el frontend permite la interacción del usuario y el backend procesa la lógica del sistema, la autenticación y la generación de resultados.
+
+---
+
+## 4.2 Arquitectura de Despliegue
+
+La arquitectura de despliegue del sistema está compuesta por los siguientes elementos:
+
+- **Cliente Web:** interfaz gráfica accesible desde el navegador.
+- **Servidor de Aplicación:** servicio backend desarrollado con FastAPI.
+- **Motor de Procesamiento Analítico:** módulos en Python encargados del análisis multicriterio.
+- **Capa de Datos:** archivos geoespaciales, tablas auxiliares y base de datos SQLite.
+- **Sistema de Caché:** almacenamiento de resultados previamente calculados para mejorar el tiempo de respuesta.
+
+Esta arquitectura permite una separación clara entre la presentación, la lógica del negocio y el procesamiento de datos, facilitando la mantenibilidad y escalabilidad del sistema.
+
+---
+
+## 4.3 Componentes Desplegados
+
+Durante el despliegue se integraron y publicaron los siguientes componentes funcionales:
+
+- Interfaz web interactiva desarrollada en HTML, CSS y JavaScript.
+- Backend API REST implementado con FastAPI.
+- Módulo de autenticación de usuarios.
+- Módulos de análisis multicriterio AHP, WLC y BWM + PROMETHEE II.
+- Generador de malla hexagonal H3.
+- Módulos de ingeniería de características y normalización.
+- Sistema de ranking de ubicaciones.
+- Visualización geoespacial mediante Leaflet.
+- Generación de resultados en formatos CSV, GeoJSON, HTML y reportes de resumen.
+
+---
+
+## 4.4 Entorno Tecnológico
+
+Para el despliegue y ejecución del sistema se utilizaron las siguientes tecnologías:
+
+- **Lenguaje de programación:** Python
+- **Framework del backend:** FastAPI
+- **Servidor ASGI:** Uvicorn
+- **Frontend:** HTML, CSS y JavaScript
+- **Librería de mapas:** Leaflet
+- **Sistema de almacenamiento local:** SQLite
+- **Gestión de dependencias:** pip
+- **Datos espaciales:** archivos CSV, GeoJSON y base de datos local
+
+---
+
+## 4.5 Procedimiento de Despliegue
+
+El proceso de despliegue se realizó siguiendo los pasos descritos a continuación:
+
+1. Clonación o descarga del repositorio del proyecto.
+2. Instalación de las dependencias definidas en el archivo `requirements.txt`.
+3. Configuración del entorno de ejecución en Python.
+4. Verificación de la disponibilidad de los archivos de datos geoespaciales y auxiliares.
+5. Ejecución del servidor backend mediante Uvicorn.
+6. Publicación automática del frontend desde el mismo servicio backend.
+7. Validación del acceso a la aplicación, autenticación y ejecución de modelos.
+
+Comandos de despliegue local:
+
+pip install -r requirements.txt
+python -m uvicorn backend.main:app --reload --port 8000
+
 ---
 
 # 5. Desarrollo del Producto Final
