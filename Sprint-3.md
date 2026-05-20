@@ -301,6 +301,6 @@ Las zonas catalogadas como áreas protegidas son automáticamente descartadas de
 
 
 ### Backlog
-50% de las HU del Sprint 3 cerradas y documentadas.
+Se cumplieron 22 de 25 historias de usuario planeadas para el proyecto.
 
 ---
