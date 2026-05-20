@@ -25,3 +25,7 @@ Sí. El proyecto es técnica, económica y comercialmente viable.
 - Licenciamiento SaaS.
 
 ---
+
+# 2. Resultados de Pruebas de Usabilidad
+
+https://github.com/Emmanuel0930/Multi-Criteria-Decision-Making-Proyect/wiki/Casos-de-Prueba
