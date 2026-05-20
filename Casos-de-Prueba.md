@@ -54,8 +54,6 @@ La prueba fue **satisfactoria**, ya que el sistema permitió visualizar correcta
 
 No obstante, se identificaron oportunidades de mejora relacionadas con persistencia de coordenadas, optimización de renderizado y manejo de grandes volúmenes de datos espaciales.
 
-## Conexión HU – CP – Resultado
-
 # Caso de Prueba CP-04
 **Historia de Usuario asociada:** HU-08 – Visualizar Discretización H3
 
